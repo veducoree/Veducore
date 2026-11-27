@@ -1,6 +1,6 @@
 /* Shared styles for Veducore legal pages (privacy, refund, terms) */
 :root{
-  /* same colour-psychology palette as Site.html */
+  /* same colour-psychology palette as index.html */
   --f:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
   --serif:'Poppins',system-ui,sans-serif;
   --bg:#ffffff;--bg2:#F6F5FF;--bg3:#ECEAFF;
