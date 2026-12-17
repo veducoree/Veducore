@@ -33,7 +33,7 @@
   "description":"All-in-one SaaS platform — ERP, CRM, billing, HR, inventory, analytics and white-label apps for businesses across industries in India.",
   "applicationCategory":"BusinessApplication",
   "operatingSystem":"Web, Android, iOS",
-  "contactPoint":{"@type":"ContactPoint","telephone":"+91-63887-95644","contactType":"sales","email":"veducoree@gmail.com","areaServed":"IN","availableLanguage":["English","Hindi"]},
+  "contactPoint":{"@type":"ContactPoint","telephone":"+91-63887-95644","contactType":"sales","email":"contact@veducore.com","areaServed":"IN","availableLanguage":["English","Hindi"]},
   "sameAs":["https://www.instagram.com/veducore_/","https://www.facebook.com/people/Veducore/61595406585639/"]
 }
 </script>
@@ -385,6 +385,24 @@ body.noscroll{overflow:hidden}
 .tm h3{font-size:17px;margin-top:22px}
 .tm p{color:var(--brand);font-weight:500;font-size:13.5px;margin-top:2px}
 @media(max-width:760px){.tms{grid-template-columns:1fr;max-width:340px}}
+/* LinkedIn button on team cards */
+.tm-li{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:12px;padding:7px 16px;border-radius:99px;
+  font-size:12.5px;font-weight:600;color:#0a66c2;
+  background:#e8f0fe;border:1px solid #b6d0f7;
+  text-decoration:none;
+  transition:background .2s;
+}
+.tm-li:hover{background:#cfe2ff;animation:jelly .6s cubic-bezier(.3,1.4,.5,1) both}
+.tm-li:active{transform:scale(.95)}
+@keyframes jelly{
+  0%,100%{transform:scale(1,1)}
+  20%{transform:scale(.88,1.12)}
+  40%{transform:scale(1.12,.88)}
+  60%{transform:scale(.95,1.05)}
+  80%{transform:scale(1.03,.97)}
+}
 
 /* contact */
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;border-radius:34px;padding:64px;background:var(--lav);position:relative}
@@ -396,6 +414,8 @@ body.noscroll{overflow:hidden}
 .cta .contact-lines a{display:inline-flex;align-items:center;gap:12px;color:var(--ink2);transition:color .2s}
 .cta .contact-lines a:hover{color:var(--brand)}
 .cta .contact-lines svg{width:40px;height:40px;padding:11px;border-radius:50%;background:#fff;color:var(--brand);box-shadow:0 6px 14px -8px rgba(75,64,214,.5)}
+.contact-loc{display:inline-flex;align-items:center;gap:12px;color:var(--ink2);font-size:14.5px;font-weight:500}
+.contact-loc svg{width:40px;height:40px;padding:11px;border-radius:50%;background:#fff;color:var(--brand);box-shadow:0 6px 14px -8px rgba(75,64,214,.5);flex-shrink:0}
 form.lead{display:grid;gap:12px;background:#fff;padding:28px;border-radius:26px;box-shadow:var(--shadow-lg)}
 .lead .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lead input,.lead select,.lead textarea{width:100%;height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--lav);font-size:14.5px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
@@ -895,9 +915,9 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
       <h2>The people behind <em class="s">Veducore</em>.</h2>
     </div>
     <div class="tms">
-      <div class="tm rv"><div class="ph"><img src="vikash.jpeg" alt="Vikash Dixit"></div><h3>Vikash Dixit</h3><p>Co-Founder &amp; CEO</p></div>
-      <div class="tm rv"><div class="ph"><img src="pawan.jpeg" alt="Pawan Singh"></div><h3>Pawan Singh</h3><p>Co-Founder &amp; COO</p></div>
-      <div class="tm rv"><div class="ph"><img src="aryan.jpeg" alt="Aryan Singh Thakur"></div><h3>Aryan Singh Thakur</h3><p>Co-Founder &amp; CTO</p></div>
+      <div class="tm rv"><div class="ph"><img src="vikash.jpeg" alt="Vikash Dixit"></div><h3>Vikash Dixit</h3><p>Co-Founder &amp; CEO</p><a href="https://www.linkedin.com/in/vikash-dixit-821669343/" target="_blank" rel="noopener" class="tm-li" aria-label="Vikash on LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></div>
+      <div class="tm rv"><div class="ph"><img src="pawan.jpeg" alt="Pawan Singh"></div><h3>Pawan Singh</h3><p>Co-Founder &amp; COO</p><a href="https://www.linkedin.com/in/pawan-singh-b49053280/" target="_blank" rel="noopener" class="tm-li" aria-label="Pawan on LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></div>
+      <div class="tm rv"><div class="ph"><img src="aryan.jpeg" alt="Aryan Singh Thakur"></div><h3>Aryan Singh Thakur</h3><p>Co-Founder &amp; CTO</p><a href="https://www.linkedin.com/in/aryan-singh-thakur/" target="_blank" rel="noopener" class="tm-li" aria-label="Aryan on LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></div>
     </div>
   </div>
 </section>
@@ -916,8 +936,9 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
         <p>A personalised 20-minute walkthrough, set up for your industry. No commitment.</p>
         <div class="contact-lines">
           <a href="tel:+916388795644"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.18 6.18l.97-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17z"/></svg>+91 63887 95644</a>
-          <a href="mailto:veducoree@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>veducoree@gmail.com</a>
+          <a href="mailto:contact@veducore.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>contact@veducore.com</a>
           <a href="https://wa.me/916388795644"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat on WhatsApp</a>
+          <span class="contact-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Delhi &amp; Lucknow</span>
         </div>
       </div>
       <form class="lead" id="demoForm">
@@ -953,7 +974,7 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
         <div class="soc">
           <a href="https://wa.me/916388795644" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.003 0C5.376 0 0 5.373 0 11.998c0 2.117.554 4.1 1.522 5.823L.054 23.27a.75.75 0 0 0 .92.92l5.45-1.469A11.95 11.95 0 0 0 12.003 24C18.629 24 24 18.626 24 11.998 24 5.373 18.629 0 12.003 0zm0 21.998a9.948 9.948 0 0 1-5.071-1.383l-.364-.216-3.232.872.872-3.233-.216-.363A9.944 9.944 0 0 1 2.002 12C2.002 6.476 6.48 2 12.003 2s10 4.476 10 9.998c0 5.523-4.478 9.999-10 9.999z"/></svg></a>
           <a href="https://www.facebook.com/people/Veducore/61595406585639/" aria-label="Facebook" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.linkedin.com/company/144266967/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
           <a href="https://www.instagram.com/veducore_/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
         </div>
       </div>
