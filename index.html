@@ -619,6 +619,38 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
 @supports(padding:max(0px)){.wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}}
 @media(max-width:640px){section{padding:68px 0}.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.head{margin-bottom:36px}.hero{padding-top:40px}.demo{padding-top:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* ── Global Jelly Effect ───────────────────── */
+@keyframes jelly-pop{
+  0%  {transform:scale(1,1)}
+  20% {transform:scale(.88,1.14)}
+  40% {transform:scale(1.14,.88)}
+  60% {transform:scale(.95,1.06)}
+  80% {transform:scale(1.04,.97)}
+  100%{transform:scale(1,1)}
+}
+/* Buttons */
+.btn:hover{animation:jelly-pop .55s cubic-bezier(.3,1.4,.5,1) both}
+/* Nav links */
+.nav-links a:hover{animation:jelly-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+/* Cards */
+.ind:hover,.mod:hover,.pl:hover,.step:hover,.tm:hover,.fc:hover{animation:jelly-pop .55s cubic-bezier(.3,1.4,.5,1) both}
+/* LinkedIn team button */
+.tm-li:hover{animation:jelly-pop .55s cubic-bezier(.3,1.4,.5,1) both}
+/* Footer social icons */
+.soc a:hover{animation:jelly-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+/* FAQ buttons */
+.qa button:hover{animation:jelly-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+/* Plan buttons */
+.plan-btn:hover{animation:jelly-pop .55s cubic-bezier(.3,1.4,.5,1) both}
+/* Marquee feature pills */
+.fmi:hover{animation:jelly-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+/* Don't jelly on touch devices */
+@media(hover:none){
+  .btn:hover,.nav-links a:hover,.ind:hover,.mod:hover,.pl:hover,
+  .step:hover,.tm:hover,.fc:hover,.tm-li:hover,.soc a:hover,
+  .qa button:hover,.plan-btn:hover,.fmi:hover{animation:none}
+}
 </style>
 </head>
 <body>
