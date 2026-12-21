@@ -506,6 +506,29 @@ body.noscroll{overflow:hidden}
 
 /* plans */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+/* pricing toggle */
+.price-toggle{display:inline-flex;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.pt-btn{padding:10px 28px;border-radius:9px;border:none;font:600 14px var(--f);cursor:pointer;color:var(--mute);background:transparent;transition:all .2s}
+.pt-btn.active{background:var(--brand);color:#fff;box-shadow:0 4px 12px -4px rgba(75,64,214,.4)}
+/* plan badge */
+.pl-badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.pl.hot .pl-badge{color:rgba(255,255,255,.85)}
+/* price sub */
+.price-sub{font-size:13px;color:var(--mute);margin:-10px 0 16px;line-height:1.5}
+.pl.hot .price-sub{color:rgba(255,255,255,.7)}
+/* amc box */
+.amc-box{font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:9px;background:rgba(75,64,214,.07);color:var(--brand);margin:16px 0;border:1px dashed rgba(75,64,214,.2)}
+.amc-hot{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+/* billing flow */
+.billing-flow{margin-top:48px;background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:32px 36px}
+.bf-title{font-size:15px;font-weight:700;margin-bottom:24px;color:var(--ink)}
+.bf-steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bf-step{display:flex;align-items:center;gap:12px;flex:1;min-width:140px}
+.bf-dot{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font:700 13px var(--f);display:grid;place-items:center;flex-shrink:0}
+.bf-step b{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.bf-step span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.bf-arrow{font-size:20px;color:var(--mute);flex-shrink:0}
+@media(max-width:760px){.bf-steps{flex-direction:column;align-items:flex-start}.bf-arrow{transform:rotate(90deg)}}
 .pl{border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 2px rgba(23,19,63,.05);transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;height:100%}
 .pl:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .pl.hot{background:var(--brand);color:#fff;box-shadow:var(--shadow-lg);position:relative}
@@ -1005,44 +1028,171 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
     <div class="head ctr rv">
       <span class="eyebrow"><i>05</i>Pricing</span>
       <h2>Simple plans that <em class="s">grow</em> with you.</h2>
-      <p>Every plan includes the core platform, mobile app and support. Pricing depends on your modules and team size.</p>
+      <p>Module-based pricing — pay for what you use. Every plan includes the core platform, mobile app, 24/7 support and free add-ons.</p>
     </div>
-    <div class="plans">
-      <div class="pl rv">
-        <h3>Starter</h3><div class="who">For small teams &amp; new businesses</div>
-        <div class="price">Custom <small>· up to 300 users</small></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Up to 5 modules</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Branded web &amp; mobile app</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Billing, CRM &amp; reports</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Email &amp; WhatsApp support</li>
-        </ul>
-        <a href="#contact" class="btn ghost" data-plan="Starter">Book a demo</a>
-      </div>
-      <div class="pl hot rv">
-        <h3>Growth</h3><div class="who">For growing teams &amp; multiple branches</div>
-        <div class="price">Custom <small>· up to 500 users</small></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Everything in Starter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Unlimited modules</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>HR, payroll &amp; inventory</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>WhatsApp &amp; SMS automation</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Dedicated account manager</li>
-        </ul>
-        <a href="#contact" class="btn blue" data-plan="Growth">Book a demo</a>
-      </div>
-      <div class="pl rv">
-        <h3>Enterprise</h3><div class="who">For large organisations</div>
-        <div class="price">Custom <small>· 500+ users</small></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Everything in Growth</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Custom workflows &amp; integrations</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Multi-location dashboards</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Priority 24×7 support</li>
-        </ul>
-        <a href="#contact" class="btn ghost" data-plan="Enterprise">Talk to sales</a>
+
+    <!-- Toggle -->
+    <div style="display:flex;justify-content:center;margin-bottom:40px">
+      <div class="price-toggle" id="priceToggle">
+        <button class="pt-btn active" onclick="switchPricing('saas')">SaaS Plans</button>
+        <button class="pt-btn" onclick="switchPricing('school')">School ERP</button>
       </div>
     </div>
+
+    <!-- SaaS Plans -->
+    <div id="pricingSaas">
+      <div class="plans">
+
+        <!-- Starter -->
+        <div class="pl rv">
+          <div class="pl-badge">Starter</div>
+          <div class="who">Small businesses &amp; startups</div>
+          <div class="price">₹4,999 <small>one-time setup</small></div>
+          <div class="price-sub">First 3 months included · then ₹999/quarter</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Core modules included</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>White-label mobile app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Billing, CRM &amp; reports</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>All add-ons free</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>24/7 support</li>
+          </ul>
+          <div class="amc-box">🛡️ AMC ₹1,000/year after 1st year</div>
+          <a href="#contact" class="btn ghost" data-plan="Starter">Get started</a>
+        </div>
+
+        <!-- Growth -->
+        <div class="pl hot rv">
+          <div class="pl-badge">Most Popular</div>
+          <div style="font-size:22px;font-weight:700;margin-bottom:2px">Growth</div>
+          <div class="who">Growing teams &amp; multi-branch</div>
+          <div class="price">₹14,999 <small>one-time setup</small></div>
+          <div class="price-sub">First 3 months included · then ₹2,999/quarter</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Everything in Starter</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Unlimited modules</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>HR, payroll &amp; inventory</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>WhatsApp &amp; SMS automation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Dedicated account manager</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>All add-ons free</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>24/7 support</li>
+          </ul>
+          <div class="amc-box amc-hot">🛡️ AMC ₹3,000/year after 1st year</div>
+          <a href="#contact" class="btn blue" data-plan="Growth">Get started</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pl rv">
+          <div class="pl-badge">Enterprise</div>
+          <div class="who">Large businesses &amp; enterprises</div>
+          <div class="price">₹49,999+ <small>custom pricing</small></div>
+          <div class="price-sub">1 year + AMC included</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Everything in Growth</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Custom workflows &amp; integrations</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Multi-location dashboards</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Dedicated onboarding team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>All add-ons free</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Priority 24/7 support</li>
+          </ul>
+          <div class="amc-box">🛡️ AMC included · Custom renewal</div>
+          <a href="#contact" class="btn ghost" data-plan="Enterprise">Talk to sales</a>
+        </div>
+
+      </div>
+
+      <!-- How billing works -->
+      <div class="billing-flow rv">
+        <div class="bf-title">How billing works</div>
+        <div class="bf-steps">
+          <div class="bf-step"><div class="bf-dot">1</div><div><b>Pay setup fee</b><span>₹4,999 / ₹14,999 / ₹49,999+</span></div></div>
+          <div class="bf-arrow">→</div>
+          <div class="bf-step"><div class="bf-dot">2</div><div><b>3 months free</b><span>Use everything, no charge</span></div></div>
+          <div class="bf-arrow">→</div>
+          <div class="bf-step"><div class="bf-dot">3</div><div><b>Quarterly billing</b><span>₹999 / ₹2,999 per quarter</span></div></div>
+          <div class="bf-arrow">→</div>
+          <div class="bf-step"><div class="bf-dot">4</div><div><b>After 1 year</b><span>AMC applies annually</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- School ERP Pricing -->
+    <div id="pricingSchool" style="display:none">
+      <div class="head ctr rv" style="margin-bottom:32px;margin-top:0">
+        <p style="font-size:15px;color:var(--mute)">Per-student monthly pricing · All 24+ modules available · Implementation fee ₹5,000 <em style="color:var(--brand);font-style:normal">(adjusted in 1st bill)</em></p>
+      </div>
+
+      <div class="plans">
+
+        <!-- 10-20 Modules -->
+        <div class="pl rv">
+          <div class="pl-badge">Standard</div>
+          <div class="who">10 – 20 Modules</div>
+          <div class="price" style="font-size:22px;margin:14px 0 4px">₹8 – ₹12 <small>/student/month</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Upto 300 students — ₹12/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>301–800 students — ₹10/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>801–1,500 students — ₹8/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>1,500+ — Custom pricing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>White-label mobile app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>24/7 support</li>
+          </ul>
+          <div class="amc-box">🛡️ AMC 15% of annual value · after 1st year</div>
+          <a href="#contact" class="btn ghost" data-plan="School Standard">Book a demo</a>
+        </div>
+
+        <!-- 20+ Modules -->
+        <div class="pl hot rv">
+          <div class="pl-badge">Most Popular</div>
+          <div style="font-size:22px;font-weight:700;margin-bottom:2px">Full Suite</div>
+          <div class="who">20+ Modules · All 24+ available</div>
+          <div class="price" style="font-size:22px;margin:14px 0 4px">₹12 – ₹18 <small>/student/month</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Upto 300 students — ₹18/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>301–800 students — ₹15/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>801–1,500 students — ₹12/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>1,500+ — Custom pricing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>All 24+ modules included</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>White-label mobile app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Dedicated account manager</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>24/7 support</li>
+          </ul>
+          <div class="amc-box amc-hot">🛡️ AMC 15% of annual value · after 1st year</div>
+          <a href="#contact" class="btn blue" data-plan="School Full Suite">Book a demo</a>
+        </div>
+
+        <!-- Custom -->
+        <div class="pl rv">
+          <div class="pl-badge">Enterprise</div>
+          <div class="who">Large schools &amp; school chains</div>
+          <div class="price" style="font-size:22px;margin:14px 0 4px">Custom <small>pricing</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>1,500+ students</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Multi-branch management</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Custom module development</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Dedicated onboarding team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Priority 24/7 support</li>
+          </ul>
+          <div class="amc-box">🛡️ Custom AMC</div>
+          <a href="#contact" class="btn ghost" data-plan="School Enterprise">Talk to sales</a>
+        </div>
+
+      </div>
+
+      <!-- How school billing works -->
+      <div class="billing-flow rv">
+        <div class="bf-title">How School ERP billing works</div>
+        <div class="bf-steps">
+          <div class="bf-step"><div class="bf-dot">1</div><div><b>Implementation fee</b><span>₹5,000 one-time</span></div></div>
+          <div class="bf-arrow">→</div>
+          <div class="bf-step"><div class="bf-dot">2</div><div><b>1st month bill</b><span>Bill − ₹5,000 = pay difference only</span></div></div>
+          <div class="bf-arrow">→</div>
+          <div class="bf-step"><div class="bf-dot">3</div><div><b>Monthly billing</b><span>Students × rate/month</span></div></div>
+          <div class="bf-arrow">→</div>
+          <div class="bf-step"><div class="bf-dot">4</div><div><b>After 1 year</b><span>AMC 15% of annual value</span></div></div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1148,6 +1298,24 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
 </footer>
 
 <script>
+// Pricing toggle
+function switchPricing(type){
+  var saas = document.getElementById('pricingSaas');
+  var school = document.getElementById('pricingSchool');
+  var btns = document.querySelectorAll('.pt-btn');
+  if(type === 'saas'){
+    saas.style.display = '';
+    school.style.display = 'none';
+    btns[0].classList.add('active');
+    btns[1].classList.remove('active');
+  } else {
+    saas.style.display = 'none';
+    school.style.display = '';
+    btns[0].classList.remove('active');
+    btns[1].classList.add('active');
+  }
+}
+
 (function(){
 var ICON = {
   education:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
