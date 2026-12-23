@@ -11,6 +11,7 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+svg:not(.wave):not(.deco):not(.art){overflow:visible;flex-shrink:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
