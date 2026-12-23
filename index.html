@@ -558,7 +558,7 @@ body.noscroll{overflow:hidden}
 @media(max-width:900px){.plans{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
 
 /* faq */
-.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px 18px}
 .qa{background:var(--lav);border-radius:20px;padding:0 24px;transition:background .3s,box-shadow .3s}
 .qa.open{background:#fff;box-shadow:var(--shadow);outline:1.5px solid var(--line)}
 .qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;font-size:15.5px;font-weight:600;text-align:left}
@@ -571,6 +571,7 @@ body.noscroll{overflow:hidden}
 .qa.open .a{grid-template-rows:1fr}
 .qa .a>div{overflow:hidden}
 .qa .a p{color:var(--mute);font-size:14.5px;padding:0 54px 22px 0}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
 
 /* team */
 .tms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:900px;margin:0 auto}
