@@ -252,6 +252,9 @@ section{padding:92px 0;position:relative}
 .wave{display:block;width:100%;height:clamp(44px,6.5vw,104px);background:var(--from,#fff);margin:-1px 0}
 .wave path{fill:var(--to,#F6F5FF)}
 .wave .gh{opacity:.45}
+.footer-wave>path{animation:footerWaveFloat 6s ease-in-out infinite}
+.footer-wave>path.gh{animation-duration:8s;animation-delay:-4s}
+@keyframes footerWaveFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
 /* hand-drawn dash accents */
 .deco{position:absolute;width:64px;height:64px;color:var(--ink);pointer-events:none;z-index:2}
@@ -1365,7 +1368,7 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
 
 </main>
 
-<svg class="wave" style="--from:#fff;--to:var(--brand)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path class="gh" d="M0 30C300 100 640 90 940 50S1320 10 1440 30V106H0Z"/><path d="M0 76C240 16 560 4 840 44S1280 96 1440 40V106H0Z"/></svg>
+<svg class="wave footer-wave" style="--from:#fff;--to:var(--brand)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path class="gh" d="M0 30C300 100 640 90 940 50S1320 10 1440 30V106H0Z"/><path d="M0 76C240 16 560 4 840 44S1280 96 1440 40V106H0Z"/></svg>
 
 <footer>
   <div class="wrap">
