@@ -1250,13 +1250,53 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
     <div class="head ctr rv">
       <span class="eyebrow"><i>06</i>FAQ</span>
       <h2>Questions, <em class="s">answered</em>.</h2>
+      <p>Quick answers about plans, pricing, mobile apps, setup, and support.</p>
     </div>
     <div class="faq rv" id="faqList">
-      <div class="qa"><button>Can Veducore work for my specific business?<i></i></button><div class="a"><div><p>Yes. The core platform (billing, CRM, HR, inventory, analytics, app) is shared, and on top of it we configure industry-specific workflows — admissions for schools, appointments for clinics, memberships for gyms, and so on. If your workflow is unique, we customise it.</p></div></div></div>
-      <div class="qa"><button>Will the app carry my brand?<i></i></button><div class="a"><div><p>The Veducore School ERP app for Android and iOS is included with School ERP plans. A dedicated white-label app carrying your school's name, logo and colours is available as a separately priced add-on.</p></div></div></div>
-      <div class="qa"><button>How long does setup take?<i></i></button><div class="a"><div><p>Most businesses go live within days. Your dedicated manager handles configuration, data migration from Excel or your old software, and staff training.</p></div></div></div>
-      <div class="qa"><button>Is my data safe?<i></i></button><div class="a"><div><p>Your data is encrypted, backed up regularly, and protected by role-based access so every team member sees only what they should. You own your data and can export it anytime.</p></div></div></div>
-      <div class="qa"><button>Can I start small and add modules later?<i></i></button><div class="a"><div><p>Absolutely. Start with the modules you need today and switch on more as you grow — everything stays connected, with no re-entry of data.</p></div></div></div>
+      <div class="qa">
+        <button id="faq-q-industries" type="button" aria-expanded="false" aria-controls="faq-a-industries">Can Veducore work for my type of business?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-industries" aria-hidden="true" inert><div><p>Yes. Veducore is configurable for schools, colleges, coaching institutes, clinics, retail, restaurants, gyms, real estate, agencies, and factories. Workflows are tailored to your industry and team.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-modules" type="button" aria-expanded="false" aria-controls="faq-a-modules">Which modules are available in School ERP?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-modules" aria-hidden="true" inert><div><p>School workflows include admissions, fee management, attendance, LMS and live classes, online exams, a parent app, timetable, and transport. Standard covers 10–20 modules; Full Suite includes all 24+ modules.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-pricing" type="button" aria-expanded="false" aria-controls="faq-a-pricing">How much does School ERP cost?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-pricing" aria-hidden="true" inert><div><p>Plans are billed monthly per student. Standard (10–20 modules) is ₹16–₹20 per student/month; Full Suite (20+ modules) is ₹20–₹25. Your rate depends on student count. Larger or multi-branch schools can ask for a custom quote.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-implementation" type="button" aria-expanded="false" aria-controls="faq-a-implementation">Is there an implementation fee for School ERP?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-implementation" aria-hidden="true" inert><div><p>No. School ERP plans have no implementation fee. The monthly price depends on the selected plan and student count.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-school-app" type="button" aria-expanded="false" aria-controls="faq-a-school-app">Are the Android and iOS apps included?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-school-app" aria-hidden="true" inert><div><p>Yes. The Veducore School ERP app for Android and iOS is included with School ERP plans.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-white-label" type="button" aria-expanded="false" aria-controls="faq-a-white-label">Can our school have its own branded app?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-white-label" aria-hidden="true" inert><div><p>Yes. A dedicated white-label app with your school's name, logo, and colours is available separately. Our Operations Team will confirm custom pricing based on your requirements.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-app-pricing" type="button" aria-expanded="false" aria-controls="faq-a-app-pricing">How much does a dedicated app cost?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-app-pricing" aria-hidden="true" inert><div><p>For SaaS plans, a dedicated Android app is ₹15,000, iOS is ₹20,000, and both are ₹30,000 one-time. SaaS Enterprise includes Android and iOS apps. A school-branded app is priced separately by our Operations Team.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-modules-later" type="button" aria-expanded="false" aria-controls="faq-a-modules-later">Can we add modules as our school grows?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-modules-later" aria-hidden="true" inert><div><p>Yes. Start with the modules you need and add more as your requirements change. The platform keeps your data connected across modules.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-onboarding" type="button" aria-expanded="false" aria-controls="faq-a-onboarding">Can you help move our existing data and set us up?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-onboarding" aria-hidden="true" inert><div><p>The onboarding team can help configure your selected modules, migrate data from Excel or your previous software, and train staff. Setup timing depends on your school's requirements and data.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-data" type="button" aria-expanded="false" aria-controls="faq-a-data">How is our data protected?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-data" aria-hidden="true" inert><div><p>Data is encrypted, backed up regularly, and protected with role-based access. You own your data and can export it whenever you need to.</p></div></div>
+      </div>
+      <div class="qa">
+        <button id="faq-q-demo" type="button" aria-expanded="false" aria-controls="faq-a-demo">How can we see Veducore in action?<i aria-hidden="true"></i></button>
+        <div class="a" id="faq-a-demo" aria-hidden="true" inert><div><p>Book a free demo using the button on this page. The team can walk you through School ERP, pricing, modules, and app options for your school.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1551,11 +1591,22 @@ document.querySelectorAll('.sw').forEach(function(s){s.addEventListener('click',
 
 /* ── FAQ ── */
 document.querySelectorAll('.qa button').forEach(function(b){
-  b.setAttribute('aria-expanded','false');
+  var panel = document.getElementById(b.getAttribute('aria-controls'));
   b.addEventListener('click',function(){
     var q = b.parentNode, open = !q.classList.contains('open');
-    document.querySelectorAll('.qa').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
-    if(open){q.classList.add('open');b.setAttribute('aria-expanded','true')}
+    document.querySelectorAll('.qa').forEach(function(x){
+      x.classList.remove('open');
+      x.querySelector('button').setAttribute('aria-expanded','false');
+      var answer = x.querySelector('.a');
+      answer.setAttribute('aria-hidden','true');
+      answer.inert = true;
+    });
+    if(open){
+      q.classList.add('open');
+      b.setAttribute('aria-expanded','true');
+      panel.setAttribute('aria-hidden','false');
+      panel.inert = false;
+    }
   });
 });
 
