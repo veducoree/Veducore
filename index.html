@@ -292,25 +292,6 @@ header.sc{box-shadow:0 12px 30px -22px rgba(23,19,63,.4)}
 @keyframes mobIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 header.mopen{background:#fff;box-shadow:none}
 body.noscroll{overflow:hidden}
-body.intro-open{overflow:hidden}
-.intro-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#090914;opacity:1;transition:opacity .68s ease}
-.intro-overlay[hidden]{display:none}
-.intro-overlay.closing{opacity:0}
-.intro-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;background:transparent;object-fit:fill}
-.intro-controls{position:absolute;top:calc(18px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right));z-index:2;display:flex;gap:10px}
-.intro-control{min-width:48px;height:48px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(18,16,38,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.4);transition:background .2s,transform .2s}
-.intro-control:hover{background:rgba(75,64,214,.42);transform:translateY(-1px)}
-.intro-sound{width:48px;padding:0;display:grid;place-items:center}
-.intro-sound[hidden]{display:none}
-.intro-sound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.intro-sound .sound-slash{display:none}
-.intro-sound[aria-pressed="false"] .sound-wave{display:none}
-.intro-sound[aria-pressed="false"] .sound-slash{display:block}
-.intro-sound-wrap{position:relative}
-.intro-sound-hint{position:absolute;top:58px;left:50%;width:max-content;max-width:min(230px,calc(100vw - 36px));padding:9px 13px;border:1px solid rgba(255,255,255,.32);border-radius:14px;background:rgba(18,16,38,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:12px;font-weight:600;line-height:1.4;text-align:center;text-shadow:0 1px 5px rgba(0,0,0,.4);animation:soundHintIn .35s ease-out both}
-.intro-sound-hint[hidden]{display:none}
-@keyframes soundHintIn{from{opacity:0;transform:translate(-50%,-5px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-.intro-close{width:48px;padding:0;font-size:30px;font-weight:400;line-height:1}
 .mob a:not(.btn){padding:14px 16px;font-size:19px;font-weight:600;border-radius:16px}
 .mob a:not(.btn):hover{background:var(--lav);color:var(--brand)}
 .mob .btn{margin-top:20px;height:56px}
@@ -681,25 +662,6 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
 </style>
 </head>
 <body>
-
-<div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="Veducore intro video" hidden>
-  <video class="intro-video" id="introVideo" muted playsinline loop preload="auto">
-    <source src="intro.mp4" type="video/mp4">
-  </video>
-  <div class="intro-controls">
-    <div class="intro-sound-wrap">
-      <button class="intro-control intro-sound" id="introSound" type="button" aria-label="Turn video sound on" aria-pressed="false" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
-          <path class="sound-wave" d="M15 9a5 5 0 0 1 0 6M18 5a10 10 0 0 1 0 14"/>
-          <path class="sound-slash" d="m16 9 5 6m0-6-5 6"/>
-        </svg>
-      </button>
-      <span class="intro-sound-hint" id="introSoundHint" hidden>Tap for sound ✨</span>
-    </div>
-    <button class="intro-control intro-close" id="introClose" type="button" aria-label="Close intro video"><span aria-hidden="true">&times;</span></button>
-  </div>
-</div>
 
 <header id="hdr">
   <div class="wrap nav">
@@ -1458,72 +1420,6 @@ var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 var CORE = ['CRM & leads','Billing & invoicing','HR & payroll','WhatsApp automation','Branded mobile app','Analytics'];
 function svg(k,s){return '<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>'}
 function $(id){return document.getElementById(id)}
-
-/* ── full-screen intro video ── */
-var introOverlay = $('introOverlay'), introVideo = $('introVideo');
-var introClose = $('introClose'), introSound = $('introSound');
-var introSoundHint = $('introSoundHint'), introSoundHintTimer;
-var introCloseTimer;
-function hasIntroAudio(){
-  if(introVideo.audioTracks) return introVideo.audioTracks.length>0;
-  if(typeof introVideo.mozHasAudio==='boolean') return introVideo.mozHasAudio;
-  // Chromium does not expose audioTracks, so use its decoded-audio counter.
-  if(typeof introVideo.webkitAudioDecodedByteCount==='number') return introVideo.webkitAudioDecodedByteCount>0;
-  return false;
-}
-function revealIntroSound(){
-  if(!hasIntroAudio() || !introSound.hidden) return;
-  introSound.hidden = false;
-  introSoundHint.hidden = false;
-  introSoundHintTimer = setTimeout(function(){introSoundHint.hidden=true},5000);
-}
-function closeIntro(){
-  if(introOverlay.hidden || introOverlay.classList.contains('closing')) return;
-  clearTimeout(introSoundHintTimer);
-  introOverlay.classList.add('closing');
-  document.body.classList.remove('intro-open');
-  window.scrollTo({top:0,behavior:'auto'});
-  introVideo.pause();
-  clearTimeout(introCloseTimer);
-  introCloseTimer = setTimeout(function(){
-    introOverlay.hidden = true;
-    introOverlay.classList.remove('closing');
-    document.querySelector('.logo').focus({preventScroll:true});
-  },window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
-}
-introVideo.addEventListener('loadedmetadata',revealIntroSound);
-introVideo.addEventListener('loadeddata',function(){
-  introOverlay.hidden = false;
-  document.body.classList.add('intro-open');
-  introClose.focus({preventScroll:true});
-  revealIntroSound();
-  var playback = introVideo.play();
-  if(playback && typeof playback.catch==='function') playback.catch(function(){console.warn('Intro video autoplay was blocked by the browser.')});
-});
-introVideo.addEventListener('playing',revealIntroSound);
-introVideo.addEventListener('timeupdate',revealIntroSound);
-introVideo.addEventListener('error',function(){
-  console.warn('Intro video could not load. Place intro.mp4 beside index.html.');
-});
-introClose.addEventListener('click',closeIntro);
-introOverlay.addEventListener('click',function(e){if(e.target===introOverlay) closeIntro()});
-introSound.addEventListener('click',function(){
-  introVideo.muted = !introVideo.muted;
-  introSound.setAttribute('aria-pressed',String(!introVideo.muted));
-  introSound.setAttribute('aria-label',introVideo.muted ? 'Turn video sound on' : 'Mute video');
-  introSoundHint.hidden = true;
-  clearTimeout(introSoundHintTimer);
-});
-document.addEventListener('keydown',function(e){
-  if(introOverlay.hidden) return;
-  if(e.key==='Escape'){e.preventDefault();closeIntro();return}
-  if(e.key==='Tab'){
-    var controls = introSound.hidden ? [introClose] : [introSound,introClose];
-    var first = controls[0], last = controls[controls.length-1];
-    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus()}
-    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
-  }
-});
 
 /* ── hero word rotator ── */
 var rs = $('rot').children, ri = 0;
