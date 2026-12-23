@@ -234,7 +234,7 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
 body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 main,footer{overflow-x:clip}
 img{max-width:100%;display:block}
@@ -287,6 +287,8 @@ header.sc{box-shadow:0 12px 30px -22px rgba(23,19,63,.4)}
 .nav-links a{display:block;padding:8px 14px;border-radius:99px;font-size:14.5px;font-weight:500;color:var(--ink2);transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--brand);background:var(--lav)}
 .nav-r{display:flex;align-items:center;gap:8px}
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;z-index:101;pointer-events:none;background:rgba(75,64,214,.08)}
+.scroll-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--brand),var(--sun));box-shadow:0 0 12px rgba(75,64,214,.35)}
 .ham{display:none;width:44px;height:44px;border-radius:50%;background:var(--lav);place-items:center}
 .ham span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);position:relative;transition:background .2s}
 .ham span::before,.ham span::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s}
@@ -299,6 +301,25 @@ header.sc{box-shadow:0 12px 30px -22px rgba(23,19,63,.4)}
 @keyframes mobIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 header.mopen{background:#fff;box-shadow:none}
 body.noscroll{overflow:hidden}
+body.intro-open{overflow:hidden}
+.intro-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#090914;opacity:1;transition:opacity .68s ease}
+.intro-overlay[hidden]{display:none}
+.intro-overlay.closing{opacity:0}
+.intro-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;background:transparent;object-fit:fill}
+.intro-controls{position:absolute;top:calc(18px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right));z-index:2;display:flex;gap:10px}
+.intro-control{min-width:48px;height:48px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(18,16,38,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.4);transition:background .2s,transform .2s}
+.intro-control:hover{background:rgba(75,64,214,.42);transform:translateY(-1px)}
+.intro-sound{width:48px;padding:0;display:grid;place-items:center}
+.intro-sound[hidden]{display:none}
+.intro-sound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.intro-sound .sound-slash{display:none}
+.intro-sound[aria-pressed="false"] .sound-wave{display:none}
+.intro-sound[aria-pressed="false"] .sound-slash{display:block}
+.intro-sound-wrap{position:relative}
+.intro-sound-hint{position:absolute;top:58px;left:50%;width:max-content;max-width:min(230px,calc(100vw - 36px));padding:9px 13px;border:1px solid rgba(255,255,255,.32);border-radius:14px;background:rgba(18,16,38,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:12px;font-weight:600;line-height:1.4;text-align:center;text-shadow:0 1px 5px rgba(0,0,0,.4);animation:soundHintIn .35s ease-out both}
+.intro-sound-hint[hidden]{display:none}
+@keyframes soundHintIn{from{opacity:0;transform:translate(-50%,-5px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.intro-close{width:48px;padding:0;font-size:30px;font-weight:400;line-height:1}
 .mob a:not(.btn){padding:14px 16px;font-size:19px;font-weight:600;border-radius:16px}
 .mob a:not(.btn):hover{background:var(--lav);color:var(--brand)}
 .mob .btn{margin-top:20px;height:56px}
@@ -319,11 +340,13 @@ body.noscroll{overflow:hidden}
 .trust{display:flex;gap:10px 22px;margin-top:30px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);font-weight:500}
 .trust span{display:inline-flex;align-items:center;gap:8px}
 .trust svg{width:22px;height:22px;padding:5px;border-radius:50%;background:var(--mint-l);color:var(--mint-d)}
-.hero-art{position:relative}
-.art{width:100%;height:auto;display:block;overflow:visible}
+.hero-art{position:relative;transform:translate3d(0,var(--parallax-y,0px),0);transition:transform .12s linear}
+.hero-art::before{content:"";position:absolute;inset:12% 8% 4%;z-index:0;border-radius:50%;background:radial-gradient(ellipse,rgba(75,64,214,.13),rgba(221,217,255,.08) 48%,transparent 72%);filter:blur(16px);animation:heroGlow 7s ease-in-out infinite alternate;pointer-events:none}
+.art{position:relative;z-index:1;width:100%;height:auto;display:block;overflow:visible}
 .art .fl{animation:float 6s ease-in-out infinite}
 .art .fl.b{animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-9px)}}
+@keyframes heroGlow{to{opacity:.55;transform:scale(.92)}}
 @media(max-width:900px){.hero-g{grid-template-columns:1fr;text-align:center;gap:24px}.hero p.lead{margin-inline:auto}.hero .ctas,.trust{justify-content:center}.hero-art{max-width:520px;margin:0 auto;width:100%}}
 
 /* industry pills + live dashboard */
@@ -644,8 +667,8 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 
 /* reveal */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translate3d(0,24px,0) scale(.985);transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .js .ind.rv.in:hover,.js .mod.rv.in:hover,.js .pl.rv.in:hover,.js .tm.rv.in:hover{transition-delay:0s}
 .js .ind.rv.in:hover{transform:translateY(-6px)}
 .js .mod.rv.in:hover,.js .pl.rv.in:hover{transform:translateY(-4px)}
@@ -663,10 +686,29 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
 @media(hover:none){.btn:hover,.tm:hover,.ind:hover,.mod:hover,.pl:hover,.step:hover{transform:none}.mod::after{display:none}.ind .arr{opacity:1;transform:none}}
 @supports(padding:max(0px)){.wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}}
 @media(max-width:640px){section{padding:68px 0}.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.head{margin-bottom:36px}.hero{padding-top:40px}.demo{padding-top:24px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="Veducore intro video" hidden>
+  <video class="intro-video" id="introVideo" muted playsinline loop preload="auto">
+    <source src="intro.mp4" type="video/mp4">
+  </video>
+  <div class="intro-controls">
+    <div class="intro-sound-wrap">
+      <button class="intro-control intro-sound" id="introSound" type="button" aria-label="Turn video sound on" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+          <path class="sound-wave" d="M15 9a5 5 0 0 1 0 6M18 5a10 10 0 0 1 0 14"/>
+          <path class="sound-slash" d="m16 9 5 6m0-6-5 6"/>
+        </svg>
+      </button>
+      <span class="intro-sound-hint" id="introSoundHint" hidden>Tap for sound ✨</span>
+    </div>
+    <button class="intro-control intro-close" id="introClose" type="button" aria-label="Close intro video"><span aria-hidden="true">&times;</span></button>
+  </div>
+</div>
 
 <header id="hdr">
   <div class="wrap nav">
@@ -687,6 +729,7 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
     </div>
   </div>
 </header>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 <nav class="mob" id="mob" aria-label="Mobile">
     <a href="#industries">Industries</a>
     <a href="#platform">Platform</a>
@@ -1042,7 +1085,7 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
     <div class="head ctr rv">
       <span class="eyebrow"><i>05</i>Pricing</span>
       <h2>Simple plans that <em class="s">grow</em> with you.</h2>
-      <p>Module-based pricing — pay for what you use. Every plan includes the core platform, 24/7 support and free add-ons. <strong>Mobile app is a separate one-time add-on.</strong></p>
+      <p>Module-based pricing — pay for what you use. Every plan includes the core platform, 24/7 support and free add-ons. <strong>A dedicated branded mobile app is a separate one-time add-on; the Veducore School ERP app for Android &amp; iOS is included with School ERP plans.</strong></p>
     </div>
 
     <!-- Toggle -->
@@ -1130,12 +1173,12 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
         </div>
       </div>
 
-      <!-- App Add-on Pricing -->
+      <!-- SaaS dedicated white-label app pricing -->
       <div id="appPricing" style="margin-top:32px">
         <div class="head ctr rv" style="margin-bottom:20px">
-          <span class="eyebrow">Mobile App</span>
-          <h3 style="font-size:clamp(20px,3vw,28px)">Add a branded app to your plan</h3>
-          <p style="color:var(--mute);font-size:14px;margin-top:6px">One-time charge · Maintenance &amp; updates covered in your plan's AMC · Enterprise includes both apps free</p>
+          <span class="eyebrow">SaaS Mobile App</span>
+          <h3 style="font-size:clamp(20px,3vw,28px)">Dedicated white-label app add-on for SaaS plans</h3>
+          <p style="color:var(--mute);font-size:14px;margin-top:6px">One-time charge for an app under your brand · Android, iOS or both · SaaS Enterprise includes both apps free</p>
         </div>
         <div class="app-plans">
           <div class="app-card">
@@ -1159,12 +1202,14 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
           </div>
         </div>
       </div>
+
     </div>
 
     <!-- School ERP Pricing -->
     <div id="pricingSchool" style="display:none">
       <div class="head ctr rv" style="margin-bottom:32px;margin-top:0">
-        <p style="font-size:15px;color:var(--mute)">Per-student monthly pricing · All 24+ modules available · Implementation fee ₹5,000 <em style="color:var(--brand);font-style:normal">(adjusted in 1st bill)</em></p>
+        <p style="font-size:15px;color:var(--mute)">Per-student monthly pricing · All 24+ modules available · No implementation fee</p>
+        <p style="font-size:14px;color:var(--mute);margin-top:8px">Veducore School ERP app for Android &amp; iOS is included. A dedicated white-label app for your school has separate custom pricing, confirmed by our Operations Team.</p>
       </div>
 
       <div class="plans">
@@ -1173,16 +1218,15 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
         <div class="pl rv">
           <div class="pl-badge">Standard</div>
           <div class="who">10 – 20 Modules</div>
-          <div class="price" style="font-size:22px;margin:14px 0 4px">₹8 – ₹12 <small>/student/month</small></div>
+          <div class="price" style="font-size:22px;margin:14px 0 4px">₹16 – ₹20 <small>/student/month</small></div>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Upto 300 students — ₹12/student</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>301–800 students — ₹10/student</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>801–1,500 students — ₹8/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Upto 300 students — ₹20/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>301–800 students — ₹18/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>801–1,500 students — ₹16/student</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>1,500+ — Custom pricing</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>White-label mobile app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Veducore School ERP app — Android &amp; iOS included</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>24/7 support</li>
           </ul>
-          <div class="amc-box">🛡️ AMC 15% of annual value · after 1st year</div>
           <a href="#contact" class="btn ghost" data-plan="School Standard">Book a demo</a>
         </div>
 
@@ -1191,18 +1235,17 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
           <div class="pl-badge">Most Popular</div>
           <div style="font-size:22px;font-weight:700;margin-bottom:2px">Full Suite</div>
           <div class="who">20+ Modules · All 24+ available</div>
-          <div class="price" style="font-size:22px;margin:14px 0 4px">₹12 – ₹18 <small>/student/month</small></div>
+          <div class="price" style="font-size:22px;margin:14px 0 4px">₹20 – ₹25 <small>/student/month</small></div>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Upto 300 students — ₹18/student</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>301–800 students — ₹15/student</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>801–1,500 students — ₹12/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Upto 300 students — ₹25/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>301–800 students — ₹22/student</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>801–1,500 students — ₹20/student</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>1,500+ — Custom pricing</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>All 24+ modules included</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>White-label mobile app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Veducore School ERP app — Android &amp; iOS included</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Dedicated account manager</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>24/7 support</li>
           </ul>
-          <div class="amc-box amc-hot">🛡️ AMC 15% of annual value · after 1st year</div>
           <a href="#contact" class="btn blue" data-plan="School Full Suite">Book a demo</a>
         </div>
 
@@ -1218,7 +1261,6 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Dedicated onboarding team</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Priority 24/7 support</li>
           </ul>
-          <div class="amc-box">🛡️ Custom AMC</div>
           <a href="#contact" class="btn ghost" data-plan="School Enterprise">Talk to sales</a>
         </div>
 
@@ -1226,15 +1268,20 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
 
       <!-- How school billing works -->
       <div class="billing-flow rv">
-        <div class="bf-title">How School ERP billing works</div>
+        <div class="bf-title">Simple School ERP billing</div>
         <div class="bf-steps">
-          <div class="bf-step"><div class="bf-dot">1</div><div><b>Implementation fee</b><span>₹5,000 one-time</span></div></div>
+          <div class="bf-step"><div class="bf-dot">1</div><div><b>Monthly billing</b><span>Students × rate/month</span></div></div>
           <div class="bf-arrow">→</div>
-          <div class="bf-step"><div class="bf-dot">2</div><div><b>1st month bill</b><span>Bill − ₹5,000 = pay difference only</span></div></div>
-          <div class="bf-arrow">→</div>
-          <div class="bf-step"><div class="bf-dot">3</div><div><b>Monthly billing</b><span>Students × rate/month</span></div></div>
-          <div class="bf-arrow">→</div>
-          <div class="bf-step"><div class="bf-dot">4</div><div><b>After 1 year</b><span>AMC 15% of annual value</span></div></div>
+          <div class="bf-step"><div class="bf-dot">2</div><div><b>No AMC</b><span>No annual maintenance charge</span></div></div>
+        </div>
+      </div>
+
+      <!-- School ERP dedicated app pricing -->
+      <div id="schoolAppPricing" style="margin-top:32px">
+        <div class="head ctr rv" style="margin-bottom:20px">
+          <span class="eyebrow">School ERP Mobile App</span>
+          <h3 style="font-size:clamp(20px,3vw,28px)">Dedicated white-label app for your school</h3>
+          <p style="color:var(--mute);font-size:14px;margin-top:6px">Priced separately from SaaS app plans. Our Operations Team will confirm the custom price based on your school's requirements.</p>
         </div>
       </div>
     </div>
@@ -1253,7 +1300,7 @@ footer{background:var(--brand);color:rgba(255,255,255,.78);padding:28px 0 32px;f
     </div>
     <div class="faq rv" id="faqList">
       <div class="qa"><button>Can Veducore work for my specific business?<i></i></button><div class="a"><div><p>Yes. The core platform (billing, CRM, HR, inventory, analytics, app) is shared, and on top of it we configure industry-specific workflows — admissions for schools, appointments for clinics, memberships for gyms, and so on. If your workflow is unique, we customise it.</p></div></div></div>
-      <div class="qa"><button>Will the app carry my brand?<i></i></button><div class="a"><div><p>It's 100% white-label. Your name, logo and colours on your website, web dashboard and mobile app — your customers never see "Veducore".</p></div></div></div>
+      <div class="qa"><button>Will the app carry my brand?<i></i></button><div class="a"><div><p>The Veducore School ERP app for Android and iOS is included with School ERP plans. A dedicated white-label app carrying your school's name, logo and colours is available as a separately priced add-on.</p></div></div></div>
       <div class="qa"><button>How long does setup take?<i></i></button><div class="a"><div><p>Most businesses go live within days. Your dedicated manager handles configuration, data migration from Excel or your old software, and staff training.</p></div></div></div>
       <div class="qa"><button>Is my data safe?<i></i></button><div class="a"><div><p>Your data is encrypted, backed up regularly, and protected by role-based access so every team member sees only what they should. You own your data and can export it anytime.</p></div></div></div>
       <div class="qa"><button>Can I start small and add modules later?<i></i></button><div class="a"><div><p>Absolutely. Start with the modules you need today and switch on more as you grow — everything stays connected, with no re-entry of data.</p></div></div></div>
@@ -1421,6 +1468,72 @@ var CORE = ['CRM & leads','Billing & invoicing','HR & payroll','WhatsApp automat
 function svg(k,s){return '<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>'}
 function $(id){return document.getElementById(id)}
 
+/* ── full-screen intro video ── */
+var introOverlay = $('introOverlay'), introVideo = $('introVideo');
+var introClose = $('introClose'), introSound = $('introSound');
+var introSoundHint = $('introSoundHint'), introSoundHintTimer;
+var introCloseTimer;
+function hasIntroAudio(){
+  if(introVideo.audioTracks) return introVideo.audioTracks.length>0;
+  if(typeof introVideo.mozHasAudio==='boolean') return introVideo.mozHasAudio;
+  // Chromium does not expose audioTracks, so use its decoded-audio counter.
+  if(typeof introVideo.webkitAudioDecodedByteCount==='number') return introVideo.webkitAudioDecodedByteCount>0;
+  return false;
+}
+function revealIntroSound(){
+  if(!hasIntroAudio() || !introSound.hidden) return;
+  introSound.hidden = false;
+  introSoundHint.hidden = false;
+  introSoundHintTimer = setTimeout(function(){introSoundHint.hidden=true},5000);
+}
+function closeIntro(){
+  if(introOverlay.hidden || introOverlay.classList.contains('closing')) return;
+  clearTimeout(introSoundHintTimer);
+  introOverlay.classList.add('closing');
+  document.body.classList.remove('intro-open');
+  window.scrollTo({top:0,behavior:'auto'});
+  introVideo.pause();
+  clearTimeout(introCloseTimer);
+  introCloseTimer = setTimeout(function(){
+    introOverlay.hidden = true;
+    introOverlay.classList.remove('closing');
+    document.querySelector('.logo').focus({preventScroll:true});
+  },window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
+}
+introVideo.addEventListener('loadedmetadata',revealIntroSound);
+introVideo.addEventListener('loadeddata',function(){
+  introOverlay.hidden = false;
+  document.body.classList.add('intro-open');
+  introClose.focus({preventScroll:true});
+  revealIntroSound();
+  var playback = introVideo.play();
+  if(playback && typeof playback.catch==='function') playback.catch(function(){console.warn('Intro video autoplay was blocked by the browser.')});
+});
+introVideo.addEventListener('playing',revealIntroSound);
+introVideo.addEventListener('timeupdate',revealIntroSound);
+introVideo.addEventListener('error',function(){
+  console.warn('Intro video could not load. Place intro.mp4 beside index.html.');
+});
+introClose.addEventListener('click',closeIntro);
+introOverlay.addEventListener('click',function(e){if(e.target===introOverlay) closeIntro()});
+introSound.addEventListener('click',function(){
+  introVideo.muted = !introVideo.muted;
+  introSound.setAttribute('aria-pressed',String(!introVideo.muted));
+  introSound.setAttribute('aria-label',introVideo.muted ? 'Turn video sound on' : 'Mute video');
+  introSoundHint.hidden = true;
+  clearTimeout(introSoundHintTimer);
+});
+document.addEventListener('keydown',function(e){
+  if(introOverlay.hidden) return;
+  if(e.key==='Escape'){e.preventDefault();closeIntro();return}
+  if(e.key==='Tab'){
+    var controls = introSound.hidden ? [introClose] : [introSound,introClose];
+    var first = controls[0], last = controls[controls.length-1];
+    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+
 /* ── hero word rotator ── */
 var rs = $('rot').children, ri = 0;
 setInterval(function(){
@@ -1564,20 +1677,30 @@ ham.onclick = function(){setMob(!mob.classList.contains('open'))};
 mob.querySelectorAll('a').forEach(function(a){a.onclick=function(){setMob(false)}});
 addEventListener('resize',function(){if(innerWidth>860&&mob.classList.contains('open'))setMob(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&mob.classList.contains('open')){setMob(false);ham.focus()}});
-addEventListener('scroll',function(){hdr.classList.toggle('sc',scrollY>8)},{passive:true});
+var scrollProgress = $('scrollProgress'), heroArt = document.querySelector('.hero-art'), scrollTicking = false;
+function updateScrollEffects(){
+  var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress.style.transform = 'scaleX('+(maxScroll>0 ? window.scrollY/maxScroll : 0)+')';
+  if(heroArt) heroArt.style.setProperty('--parallax-y',window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0px' : -Math.min(window.scrollY*.035,28)+'px');
+  scrollTicking = false;
+}
+function requestScrollEffects(){if(!scrollTicking){scrollTicking=true;requestAnimationFrame(updateScrollEffects)}}
+addEventListener('scroll',function(){hdr.classList.toggle('sc',scrollY>8);requestScrollEffects()},{passive:true});
+addEventListener('resize',requestScrollEffects);
+updateScrollEffects();
 
 /* ── anchor scrolling: land heading right under the header ── */
 function scrollToId(id, smooth){
   var sec = document.getElementById(id); if(!sec) return false;
   var t = (id==='contact') ? sec : (sec.querySelector('.head') || sec);
   var y = t.getBoundingClientRect().top + window.pageYOffset - hdr.offsetHeight - 24;
-  window.scrollTo({top: Math.max(0,y), behavior: smooth ? 'smooth' : 'auto'});
+  window.scrollTo({top: Math.max(0,y), behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto'});
   return true;
 }
 document.addEventListener('click',function(e){
   var a = e.target.closest('a[href^="#"]'); if(!a) return;
   var id = a.getAttribute('href').slice(1);
-  if(!id){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if(!id){ e.preventDefault(); window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
   if(scrollToId(id,true)){ e.preventDefault(); history.replaceState(null,'','#'+id); }
 });
 if(location.hash){ addEventListener('load',function(){ setTimeout(function(){ scrollToId(location.hash.slice(1),false) },50) }); }
