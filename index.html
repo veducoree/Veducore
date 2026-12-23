@@ -304,7 +304,7 @@ body.noscroll{overflow:hidden}
 .hero-g{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(36px,5vw,62px);margin-top:22px;letter-spacing:-.03em;line-height:1.1}
 .rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.22em;color:var(--brand)}
-.rot span{grid-area:1/1;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .4s;white-space:nowrap;padding-right:.05em}
+.rot span{grid-area:1/1;transform:translateY(110%);opacity:0;transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .65s ease;white-space:nowrap;padding-right:.05em}
 .rot span.on{transform:none;opacity:1}
 .rot span.out{transform:translateY(-110%);opacity:0}
 .hero p.lead{color:var(--mute);font-size:clamp(15.5px,1.6vw,17.5px);max-width:520px;margin-top:22px}
@@ -1423,11 +1423,13 @@ function $(id){return document.getElementById(id)}
 
 /* ── hero word rotator ── */
 var rs = $('rot').children, ri = 0;
-setInterval(function(){
-  var cur = rs[ri]; cur.classList.remove('on'); cur.classList.add('out');
-  setTimeout(function(){cur.classList.remove('out')},600);
-  ri = (ri+1)%rs.length; rs[ri].classList.add('on');
-},2200);
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(function(){
+    var cur = rs[ri]; cur.classList.remove('on'); cur.classList.add('out');
+    setTimeout(function(){cur.classList.remove('out')},750);
+    ri = (ri+1)%rs.length; rs[ri].classList.add('on');
+  },3200);
+}
 
 /* ── dashboard ── */
 var pills = $('pills'), cur = 'education', auto = true;
