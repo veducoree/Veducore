@@ -1,9 +1,12 @@
 {
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     { "source": "/Site.html", "destination": "/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/refund-policy.html", "destination": "/refund-policy", "permanent": true },
+    { "source": "/terms.html", "destination": "/terms", "permanent": true },
     { "source": "/login", "destination": "https://erp.veducore.com/login", "permanent": false }
   ],
   "headers": [
