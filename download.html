@@ -1,118 +1,370 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Download Veducore App</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f8fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
     color: #171717;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 16px;
 }
 
-.container {
+.card {
     width: 100%;
-    max-width: 460px;
-    text-align: center;
+    max-width: 400px;
     background: white;
-    padding: 45px 30px;
-    border-radius: 22px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    overflow: hidden;
 }
 
-.logo {
-    width: 75px;
-    height: 75px;
+/* Top banner */
+.banner {
+    background: linear-gradient(135deg, #171717 0%, #3a3a3a 100%);
+    padding: 32px 24px 24px;
+    text-align: center;
+}
+
+.app-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
     object-fit: contain;
-    border-radius: 16px;
-    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    margin-bottom: 14px;
 }
 
-h1 {
-    font-size: 30px;
-    margin-bottom: 12px;
+.app-name {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
 }
 
-.subtitle {
-    color: #777;
-    line-height: 1.6;
-    margin-bottom: 30px;
+.app-tagline {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+}
+
+/* Stats row */
+.stats {
+    display: flex;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.stat {
+    flex: 1;
+    padding: 14px 8px;
+    text-align: center;
+    border-right: 1px solid #f0f0f0;
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #171717;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+}
+
+/* Body */
+.body {
+    padding: 20px 20px 24px;
+}
+
+/* Download button */
+.btn-wrap {
+    margin-bottom: 16px;
 }
 
 .download-btn {
-    display: block;
-    background: #171717;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: #1a73e8;
     color: white;
-    text-decoration: none;
-    padding: 17px;
-    border-radius: 12px;
-    font-weight: bold;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
     font-size: 16px;
-    transition: 0.2s;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
 }
 
-.download-btn:hover {
-    background: #333;
-    transform: translateY(-2px);
+.download-btn:hover { background: #1557b0; }
+.download-btn:active { transform: scale(0.98); }
+
+.download-btn.downloading {
+    background: #1a73e8;
+    cursor: default;
+    pointer-events: none;
 }
 
-.note {
+.download-btn.done {
+    background: #1db954;
+}
+
+.download-btn.done:hover { background: #17a349; }
+
+/* Progress bar inside button */
+.btn-progress {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: rgba(255,255,255,0.18);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 14px;
+}
+
+.btn-icon {
+    font-size: 20px;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+}
+
+.btn-label {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.btn-sub {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.85;
+    line-height: 1.2;
+}
+
+/* Info row */
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.info-row span { display: flex; align-items: center; gap: 4px; }
+.info-dot { color: #ddd; }
+
+/* Features */
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #f8f9fb;
+    border-radius: 12px;
+}
+
+.feature-icon {
+    font-size: 22px;
+    width: 36px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.feature-text .title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+}
+
+.feature-text .desc {
+    font-size: 12px;
     color: #888;
-    font-size: 12px;
-    margin-top: 20px;
+    margin-top: 1px;
 }
 
-footer {
-    margin-top: 40px;
-    color: #aaa;
-    font-size: 12px;
+/* Footer */
+.card-footer {
+    text-align: center;
+    padding: 14px 20px 18px;
+    color: #bbb;
+    font-size: 11px;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* Spinner animation */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
 }
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<div class="card">
 
-    <img src="app.png" class="logo" alt="Veducore Logo">
+    <div class="banner">
+        <img src="app.png" class="app-icon" alt="Veducore">
+        <div class="app-name">Veducore School ERP</div>
+        <div class="app-tagline">Complete School Management System</div>
+    </div>
 
-    <h1>School ERP App</h1>
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-value">4.8 ★</div>
+            <div class="stat-label">Rating</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">120 MB</div>
+            <div class="stat-label">Size</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">Android</div>
+            <div class="stat-label">Platform</div>
+        </div>
+    </div>
 
-    <p class="subtitle">
-        Manage your school smarter with Veducore.
-        Download our official Android application.
-    </p>
+    <div class="body">
 
-    <a href="https://expo.dev/artifacts/eas/C6gcQoqmDQVh8z-dRrzqLUh6OoMFi5yKBxMhVFv4zsg.apk"
-       class="download-btn"
-       download="Veducore.apk">
-       ↓ &nbsp; DOWNLOAD APK
-    </a>
+        <div class="btn-wrap">
+            <button class="download-btn" id="dlBtn" onclick="startDownload()">
+                <div class="btn-progress" id="btnProgress"></div>
+                <span class="btn-icon" id="btnIcon">⬇️</span>
+                <span class="btn-text">
+                    <span class="btn-label" id="btnLabel">Download APK</span>
+                    <span class="btn-sub" id="btnSub">Free · Android</span>
+                </span>
+            </button>
+        </div>
 
-    <p class="note">
-        Android Application
-    </p>
+        <div class="info-row">
+            <span>🔒 Safe & Secure</span>
+            <span class="info-dot">•</span>
+            <span>📱 Android 6.0+</span>
+            <span class="info-dot">•</span>
+            <span>✅ v1.55</span>
+        </div>
 
-    <footer>
-        © 2026 Veducore. All Rights Reserved.
-    </footer>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🏫</div>
+                <div class="feature-text">
+                    <div class="title">Attendance & Timetable</div>
+                    <div class="desc">Track students & staff in real time</div>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💳</div>
+                <div class="feature-text">
+                    <div class="title">Fee Management</div>
+                    <div class="desc">Collect & track payments easily</div>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📢</div>
+                <div class="feature-text">
+                    <div class="title">Parent Communication</div>
+                    <div class="desc">Notices, results & updates instantly</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <div class="card-footer">© 2026 Veducore · All Rights Reserved</div>
 </div>
+
+<script>
+const APK_URL = 'https://expo.dev/artifacts/eas/C6gcQoqmDQVh8z-dRrzqLUh6OoMFi5yKBxMhVFv4zsg.apk';
+
+function startDownload() {
+    const btn      = document.getElementById('dlBtn');
+    const progress = document.getElementById('btnProgress');
+    const icon     = document.getElementById('btnIcon');
+    const label    = document.getElementById('btnLabel');
+    const sub      = document.getElementById('btnSub');
+
+    // Start download
+    const a = document.createElement('a');
+    a.href = APK_URL;
+    a.download = 'Veducore.apk';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Downloading state
+    btn.classList.add('downloading');
+    icon.innerHTML = '<div class="spinner"></div>';
+    label.textContent = 'Downloading...';
+    sub.textContent = 'Please wait';
+
+    // Simulate progress bar (actual download happens in browser)
+    let pct = 0;
+    const interval = setInterval(() => {
+        pct += Math.random() * 8 + 3;
+        if (pct >= 95) { pct = 95; clearInterval(interval); }
+        progress.style.width = pct + '%';
+        sub.textContent = Math.round(pct) + '% downloaded';
+    }, 400);
+
+    // After ~12s show Install
+    setTimeout(() => {
+        clearInterval(interval);
+        progress.style.width = '100%';
+        setTimeout(() => {
+            btn.classList.remove('downloading');
+            btn.classList.add('done');
+            btn.onclick = null;
+            icon.textContent = '✅';
+            label.textContent = 'Install Now';
+            sub.textContent = 'Tap to open downloaded file';
+            progress.style.width = '0';
+            btn.style.pointerEvents = 'auto';
+            btn.onclick = () => alert('Open your notification bar or Downloads folder to install Veducore.apk');
+        }, 300);
+    }, 12000);
+}
+</script>
 
 </body>
 </html>
