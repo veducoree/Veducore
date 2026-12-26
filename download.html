@@ -25,6 +25,35 @@ body {
   justify-content: center;
   padding: 20px;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* TOP WAVE */
+.wave-top {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 90px;
+  background: #F6F5FF;
+  z-index: 0;
+}
+.wave-top svg {
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* BOTTOM WAVE */
+.wave-bottom {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 90px;
+  background: #F6F5FF;
+  z-index: 0;
+}
+.wave-bottom svg {
+  position: absolute;
+  top: -1px; left: 0;
+  width: 100%; height: 100%;
 }
 
 .back {
@@ -39,6 +68,8 @@ body {
   width: 100%;
   max-width: 340px;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 /* App Icon */
@@ -237,6 +268,22 @@ body {
 <body>
 
 <a href="/" class="back"><img src="image.png" alt="Veducore"></a>
+
+<!-- TOP WAVE -->
+<div class="wave-top">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1440V50C1200 90 900 100 720 70C540 40 240 20 0 60Z" fill="#4B40D6" opacity="0.15"/>
+    <path d="M0 0H1440V30C1100 80 800 90 540 60C280 30 140 10 0 40Z" fill="#4B40D6" opacity="0.25"/>
+  </svg>
+</div>
+
+<!-- BOTTOM WAVE -->
+<div class="wave-bottom">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90H1440V40C1200 0 900 -10 720 20C540 50 240 70 0 30Z" fill="#4B40D6" opacity="0.15"/>
+    <path d="M0 90H1440V60C1100 10 800 0 540 30C280 60 140 80 0 50Z" fill="#4B40D6" opacity="0.25"/>
+  </svg>
+</div>
 
 <div class="wrap">
 
