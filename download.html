@@ -51,47 +51,44 @@ body {
   width: 100%; height: 100%;
 }
 
-/* ── BOTTOM WAVE ── */
-.wave-bottom {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  height: 100px;
-  z-index: 2;
-  pointer-events: none;
-}
-.wave-bottom svg {
-  position: absolute;
-  top: -1px; left: 0;
-  width: 100%; height: 100%;
-}
-
-/* wave path animations */
 @keyframes wf1 { 0%,100%{d:path("M0 0H1440V50C1200 90 900 100 720 70C540 40 240 20 0 60Z")} 50%{d:path("M0 0H1440V40C1100 80 800 95 600 65C380 35 180 15 0 50Z")} }
 @keyframes wf2 { 0%,100%{d:path("M0 0H1440V30C1100 80 800 90 540 60C280 30 140 10 0 40Z")} 50%{d:path("M0 0H1440V45C1200 15 880 5 640 35C400 65 200 55 0 25Z")} }
-@keyframes wf3 { 0%,100%{d:path("M0 100H1440V40C1200 0 900 -10 720 20C540 50 240 70 0 30Z")} 50%{d:path("M0 100H1440V50C1100 10 820 -5 600 25C380 55 180 65 0 40Z")} }
-@keyframes wf4 { 0%,100%{d:path("M0 100H1440V60C1100 10 800 0 540 30C280 60 140 80 0 50Z")} 50%{d:path("M0 100H1440V45C1200 85 900 95 660 55C420 25 200 35 0 65Z")} }
 
-.wave-top svg path:first-child  { animation: wf1 7s ease-in-out infinite; }
-.wave-top svg path:last-child   { animation: wf2 9s ease-in-out infinite; animation-delay:-3s; }
-.wave-bottom svg path:first-child { animation: wf3 8s ease-in-out infinite; animation-delay:-2s; }
-.wave-bottom svg path:last-child  { animation: wf4 6s ease-in-out infinite; animation-delay:-4s; }
+.wave-top svg path:first-child { animation: wf1 7s ease-in-out infinite; }
+.wave-top svg path:last-child  { animation: wf2 9s ease-in-out infinite; animation-delay:-3s; }
 
-/* ── TESTIMONIAL MARQUEE ── */
-.testimonial-bar {
+/* ── TESTIMONIAL STRIP (bottom) ── */
+.testimonial-strip {
   position: fixed;
-  bottom: 56px; left: 0; right: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
+  bottom: 0; left: 0; right: 0;
+  z-index: 4;
   overflow: hidden;
   pointer-events: none;
-  height: 72px;
+  /* curved top via border-radius */
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1px solid rgba(75,64,214,0.1);
+  box-shadow: 0 -4px 24px rgba(75,64,214,0.08);
+  padding: 10px 0 14px;
+}
+
+.strip-label {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #A19EC0;
+  margin-bottom: 8px;
 }
 
 .marquee-track {
   display: flex;
-  gap: 24px;
-  animation: marquee 32s linear infinite;
+  gap: 12px;
+  animation: marquee 36s linear infinite;
   white-space: nowrap;
   padding: 0 12px;
   will-change: transform;
@@ -105,17 +102,20 @@ body {
 .t-card {
   display: inline-flex;
   flex-direction: column;
-  background: rgba(255,255,255,0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(75,64,214,0.1);
+  gap: 2px;
+  background: #fff;
+  border: 1px solid #ECEAFF;
   border-radius: 12px;
-  padding: 8px 14px;
-  min-width: 220px;
-  max-width: 220px;
-  gap: 3px;
-  box-shadow: 0 2px 10px rgba(75,64,214,0.07);
-  pointer-events: none;
+  padding: 8px 12px;
+  min-width: 200px;
+  max-width: 200px;
+  box-shadow: 0 1px 6px rgba(75,64,214,0.06);
+}
+
+.t-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .t-name {
@@ -124,23 +124,24 @@ body {
   color: #17133F;
 }
 
+.t-stars {
+  font-size: 9px;
+  color: #FFB627;
+  letter-spacing: 0.5px;
+}
+
 .t-role {
   font-size: 9px;
   color: #A19EC0;
   font-weight: 500;
+  margin-bottom: 3px;
 }
 
 .t-text {
   font-size: 10px;
   color: #3B3768;
-  line-height: 1.45;
+  line-height: 1.5;
   white-space: normal;
-}
-
-.t-stars {
-  font-size: 9px;
-  color: #FFB627;
-  letter-spacing: 1px;
 }
 
 /* ── MAIN WRAP ── */
@@ -150,7 +151,7 @@ body {
   text-align: center;
   position: relative;
   z-index: 1;
-  padding: 90px 20px 110px;
+  padding: 90px 20px 160px;
 }
 
 /* App Icon */
@@ -339,78 +340,84 @@ body {
   </div>
 </div>
 
-<!-- BOTTOM WAVE + TESTIMONIALS -->
-<div class="wave-bottom">
-  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 100H1440V40C1200 0 900 -10 720 20C540 50 240 70 0 30Z" fill="#4B40D6" opacity="0.15"/>
-    <path d="M0 100H1440V60C1100 10 800 0 540 30C280 60 140 80 0 50Z" fill="#4B40D6" opacity="0.25"/>
-  </svg>
-</div>
+<!-- TESTIMONIAL STRIP — curved card at bottom -->
+<div class="testimonial-strip">
+  <div class="strip-label">What users say</div>
+  <div class="marquee-track">
 
-<div class="testimonial-bar">
-  <div class="marquee-track" id="marqueeTrack">
-    <!-- Cards set 1 -->
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Ramesh Kumar <span class="t-role">· Principal, Delhi</span></div>
-      <div class="t-text">Attendance aur fees sab ek jagah — staff ka kaam aadha ho gaya.</div>
+      <div class="t-top"><div class="t-name">Sunita Sharma</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Teacher · Lucknow</div>
+      <div class="t-text">Pehle attendance register mein hoti thi, ab sirf ek tap mein ho jaati hai. Bahut time bachta hai.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Sunita Sharma <span class="t-role">· Teacher, Lucknow</span></div>
-      <div class="t-text">Parent ko results aur notices seedha app se milte hain. Bohot aasan hai.</div>
+      <div class="t-top"><div class="t-name">Priya Singh</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Parent · Agra</div>
+      <div class="t-text">Bete ki attendance aur fees — sab phone pe dikhtaa hai. School jaane ki zaroorat nahi padti.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★☆</div>
-      <div class="t-name">Ajay Verma <span class="t-role">· Admin, Noida</span></div>
-      <div class="t-text">Fee collection aur reminders automatic ho gaye. Bahut time bachta hai.</div>
+      <div class="t-top"><div class="t-name">Ramesh Kumar</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Principal · Delhi</div>
+      <div class="t-text">Puri school ek jagah se manage ho rahi hai. Staff aur parents dono khush hain.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Priya Singh <span class="t-role">· Parent, Agra</span></div>
-      <div class="t-text">Bachche ki attendance aur results phone pe hi dekh leta hoon — superb app!</div>
+      <div class="t-top"><div class="t-name">Meena Rawat</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Teacher · Jaipur</div>
+      <div class="t-text">Result card banane mein ghante lagte the, ab app se 5 minute mein ready ho jaata hai.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Mohan Lal <span class="t-role">· Director, Kanpur</span></div>
-      <div class="t-text">Puri school ek app se manage ho rahi hai. Veducore ne sab aasan kar diya.</div>
+      <div class="t-top"><div class="t-name">Ajay Verma</div><div class="t-stars">★★★★☆</div></div>
+      <div class="t-role">Parent · Noida</div>
+      <div class="t-text">Bus tracking wala feature mast hai — pata rehta hai bachi school pahunchi ya nahi.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Neha Gupta <span class="t-role">· Vice Principal, Jaipur</span></div>
-      <div class="t-text">Timetable aur transport tracking dono ek saath — parents bohot khush hain.</div>
+      <div class="t-top"><div class="t-name">Neha Gupta</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Vice Principal · Kanpur</div>
+      <div class="t-text">Fee reminders automatic jaate hain. Office mein calls bahut kam aa gayi hain ab.</div>
     </div>
-    <!-- Cards set 2 (duplicate for seamless loop) -->
+
+    <!-- duplicate set for seamless loop -->
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Ramesh Kumar <span class="t-role">· Principal, Delhi</span></div>
-      <div class="t-text">Attendance aur fees sab ek jagah — staff ka kaam aadha ho gaya.</div>
+      <div class="t-top"><div class="t-name">Sunita Sharma</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Teacher · Lucknow</div>
+      <div class="t-text">Pehle attendance register mein hoti thi, ab sirf ek tap mein ho jaati hai. Bahut time bachta hai.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Sunita Sharma <span class="t-role">· Teacher, Lucknow</span></div>
-      <div class="t-text">Parent ko results aur notices seedha app se milte hain. Bohot aasan hai.</div>
+      <div class="t-top"><div class="t-name">Priya Singh</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Parent · Agra</div>
+      <div class="t-text">Bete ki attendance aur fees — sab phone pe dikhtaa hai. School jaane ki zaroorat nahi padti.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★☆</div>
-      <div class="t-name">Ajay Verma <span class="t-role">· Admin, Noida</span></div>
-      <div class="t-text">Fee collection aur reminders automatic ho gaye. Bahut time bachta hai.</div>
+      <div class="t-top"><div class="t-name">Ramesh Kumar</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Principal · Delhi</div>
+      <div class="t-text">Puri school ek jagah se manage ho rahi hai. Staff aur parents dono khush hain.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Priya Singh <span class="t-role">· Parent, Agra</span></div>
-      <div class="t-text">Bachche ki attendance aur results phone pe hi dekh leta hoon — superb app!</div>
+      <div class="t-top"><div class="t-name">Meena Rawat</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Teacher · Jaipur</div>
+      <div class="t-text">Result card banane mein ghante lagte the, ab app se 5 minute mein ready ho jaata hai.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Mohan Lal <span class="t-role">· Director, Kanpur</span></div>
-      <div class="t-text">Puri school ek app se manage ho rahi hai. Veducore ne sab aasan kar diya.</div>
+      <div class="t-top"><div class="t-name">Ajay Verma</div><div class="t-stars">★★★★☆</div></div>
+      <div class="t-role">Parent · Noida</div>
+      <div class="t-text">Bus tracking wala feature mast hai — pata rehta hai bachi school pahunchi ya nahi.</div>
     </div>
+
     <div class="t-card">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-name">Neha Gupta <span class="t-role">· Vice Principal, Jaipur</span></div>
-      <div class="t-text">Timetable aur transport tracking dono ek saath — parents bohot khush hain.</div>
+      <div class="t-top"><div class="t-name">Neha Gupta</div><div class="t-stars">★★★★★</div></div>
+      <div class="t-role">Vice Principal · Kanpur</div>
+      <div class="t-text">Fee reminders automatic jaate hain. Office mein calls bahut kam aa gayi hain ab.</div>
     </div>
+
   </div>
 </div>
 
