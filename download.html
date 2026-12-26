@@ -148,8 +148,7 @@ body {
 
 .btn-icon { font-size: 20px; }
 
-.btn-label { font-size: 15px; font-weight: 700; line-height: 1.2; text-align: left; }
-.btn-sub   { font-size: 11px; font-weight: 500; opacity: 0.75; line-height: 1.2; text-align: left; margin-top: 1px; }
+.btn-label { font-size: 16px; font-weight: 700; line-height: 1; }
 
 /* Hint */
 .hint {
@@ -207,8 +206,7 @@ body {
     <div class="btn-inner">
       <span class="btn-icon" id="btnIcon">⬇️</span>
       <div>
-        <div class="btn-label" id="btnLabel">Download Free</div>
-        <div class="btn-sub"   id="btnSub">APK · Android · 120 MB</div>
+        <div class="btn-label" id="btnLabel">Download APK</div>
       </div>
     </div>
   </button>
@@ -236,14 +234,12 @@ function startDownload() {
   btn.classList.add('downloading');
   icon.innerHTML = '<div class="spinner"></div>';
   label.textContent = 'Downloading...';
-  sub.textContent = 'Please wait';
 
   let pct = 0;
   const iv = setInterval(() => {
     pct += Math.random() * 7 + 2;
     if (pct >= 95) { pct = 95; clearInterval(iv); }
     bar.style.width = pct + '%';
-    sub.textContent = Math.round(pct) + '% downloaded';
   }, 500);
 
   setTimeout(() => {
@@ -255,7 +251,6 @@ function startDownload() {
       btn.onclick = () => alert('Open your Downloads folder and tap Veducore.apk to install.\n\nIf asked, allow "Install from unknown sources" — it\'s safe!');
       icon.textContent = '✅';
       label.textContent = 'Install Now';
-      sub.textContent = 'Open Downloads → tap Veducore.apk';
       bar.style.width = '0';
     }, 300);
   }, 13000);
