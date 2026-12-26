@@ -421,14 +421,11 @@ function startDownload() {
     pct += Math.random() * 1.8 + 0.8;
     if (pct >= 95) { pct = 95; clearInterval(iv); }
     bar.style.width = pct + '%';
-    const downloaded = ((pct / 100) * 120).toFixed(1);
-    label.textContent = `${downloaded} MB / 120 MB`;
   }, 800);
 
   setTimeout(() => {
     clearInterval(iv);
     bar.style.width = '100%';
-    label.textContent = '120 MB / 120 MB';
     setTimeout(() => {
       btn.classList.remove('downloading');
       btn.classList.add('done');
