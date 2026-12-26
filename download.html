@@ -260,13 +260,15 @@ body {
   background: #1a1a1a; border-radius: 10px; padding: 8px 12px;
   flex: 1; max-width: 150px; position: relative;
   border: 1px solid rgba(255,255,255,0.08);
+  overflow: visible;
 }
 .store-badge .soon {
   position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
   background: #4B40D6; color: #fff; font-size: 8px; font-weight: 700;
   padding: 2px 7px; border-radius: 10px; letter-spacing: 0.5px; white-space: nowrap;
+  z-index: 1;
 }
-.store-badge svg { flex-shrink: 0; }
+.store-badge svg { flex-shrink: 0; display: block; }
 .store-badge .store-text .s1 { font-size: 8px; color: rgba(255,255,255,0.7); font-weight: 400; line-height: 1; margin-bottom: 1px; }
 .store-badge .store-text .s2 { font-size: 12px; color: #fff; font-weight: 700; line-height: 1; letter-spacing: -0.2px; }
 
@@ -348,75 +350,75 @@ body {
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Sunita Sharma</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Teacher · Lucknow</div>
+      <div class="t-role">Teacher</div>
       <div class="t-text">Pehle attendance register mein hoti thi, ab sirf ek tap mein ho jaati hai. Bahut time bachta hai.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Priya Singh</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Parent · Agra</div>
+      <div class="t-role">Parent</div>
       <div class="t-text">Bete ki attendance aur fees — sab phone pe dikhtaa hai. School jaane ki zaroorat nahi padti.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Ramesh Kumar</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Principal · Delhi</div>
-      <div class="t-text">Puri school ek jagah se manage ho rahi hai. Staff aur parents dono khush hain.</div>
+      <div class="t-role">Teacher</div>
+      <div class="t-text">Notice aur circular seedha app se bhej deta hoon — sab parents tak turant pahunchta hai.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Meena Rawat</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Teacher · Jaipur</div>
+      <div class="t-role">Teacher</div>
       <div class="t-text">Result card banane mein ghante lagte the, ab app se 5 minute mein ready ho jaata hai.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Ajay Verma</div><div class="t-stars">★★★★☆</div></div>
-      <div class="t-role">Parent · Noida</div>
+      <div class="t-role">Parent</div>
       <div class="t-text">Bus tracking wala feature mast hai — pata rehta hai bachi school pahunchi ya nahi.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Neha Gupta</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Vice Principal · Kanpur</div>
-      <div class="t-text">Fee reminders automatic jaate hain. Office mein calls bahut kam aa gayi hain ab.</div>
+      <div class="t-role">Parent</div>
+      <div class="t-text">Fee due hone pe notification aa jaata hai, bhoolne ki tension hi nahi rehti ab.</div>
     </div>
 
     <!-- duplicate set for seamless loop -->
     <div class="t-card">
       <div class="t-top"><div class="t-name">Sunita Sharma</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Teacher · Lucknow</div>
+      <div class="t-role">Teacher</div>
       <div class="t-text">Pehle attendance register mein hoti thi, ab sirf ek tap mein ho jaati hai. Bahut time bachta hai.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Priya Singh</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Parent · Agra</div>
+      <div class="t-role">Parent</div>
       <div class="t-text">Bete ki attendance aur fees — sab phone pe dikhtaa hai. School jaane ki zaroorat nahi padti.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Ramesh Kumar</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Principal · Delhi</div>
-      <div class="t-text">Puri school ek jagah se manage ho rahi hai. Staff aur parents dono khush hain.</div>
+      <div class="t-role">Teacher</div>
+      <div class="t-text">Notice aur circular seedha app se bhej deta hoon — sab parents tak turant pahunchta hai.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Meena Rawat</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Teacher · Jaipur</div>
+      <div class="t-role">Teacher</div>
       <div class="t-text">Result card banane mein ghante lagte the, ab app se 5 minute mein ready ho jaata hai.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Ajay Verma</div><div class="t-stars">★★★★☆</div></div>
-      <div class="t-role">Parent · Noida</div>
+      <div class="t-role">Parent</div>
       <div class="t-text">Bus tracking wala feature mast hai — pata rehta hai bachi school pahunchi ya nahi.</div>
     </div>
 
     <div class="t-card">
       <div class="t-top"><div class="t-name">Neha Gupta</div><div class="t-stars">★★★★★</div></div>
-      <div class="t-role">Vice Principal · Kanpur</div>
-      <div class="t-text">Fee reminders automatic jaate hain. Office mein calls bahut kam aa gayi hain ab.</div>
+      <div class="t-role">Parent</div>
+      <div class="t-text">Fee due hone pe notification aa jaata hai, bhoolne ki tension hi nahi rehti ab.</div>
     </div>
 
   </div>
