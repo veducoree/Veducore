@@ -11,10 +11,14 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
   background: #F6F5FF;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -23,9 +27,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.back {
+  position: fixed;
+  top: 16px; left: 20px;
+  text-decoration: none;
+  z-index: 10;
+}
+.back img { height: 30px; width: auto; }
+
 .wrap {
   width: 100%;
-  max-width: 400px;
+  max-width: 340px;
   text-align: center;
 }
 
@@ -33,153 +45,190 @@ body {
 .icon-wrap {
   position: relative;
   display: inline-block;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
-
 .app-icon {
-  width: 88px;
-  height: 88px;
-  border-radius: 22px;
+  width: 80px; height: 80px;
+  border-radius: 20px;
   object-fit: contain;
-  box-shadow: 0 8px 28px rgba(75,64,214,0.18);
+  box-shadow: 0 8px 24px rgba(75,64,214,0.18);
 }
-
 .badge {
   position: absolute;
   bottom: -4px; right: -4px;
   background: #12B886;
   color: #fff;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  padding: 3px 7px;
+  padding: 2px 6px;
   border-radius: 20px;
   border: 2px solid #F6F5FF;
 }
 
-/* Text */
 .app-name {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   color: #17133F;
   letter-spacing: -0.5px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
-
-.app-name span { color: #4B40D6; }
-
 .app-desc {
-  font-size: 13px;
+  font-size: 12px;
   color: #66638A;
-  line-height: 1.6;
-  margin-bottom: 28px;
-  padding: 0 8px;
+  line-height: 1.5;
+  margin-bottom: 14px;
 }
 
-/* Stats */
 .platform-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   background: #ECEAFF;
   color: #4B40D6;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 20px;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(75,64,214,0.15);
 }
 
-/* Download Button */
+/* GLASSMORPHISM BUTTON */
 .dl-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  background: #4B40D6;
-  color: #fff;
-  border: none;
-  border-radius: 16px;
-  padding: 17px 24px;
+  background: rgba(75,64,214,0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #17133F;
+  border: 1.5px solid rgba(75,64,214,0.22);
+  border-radius: 14px;
+  padding: 15px 20px;
   font-family: 'Poppins', sans-serif;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 24px rgba(75,64,214,0.32);
-  transition: transform 0.15s, box-shadow 0.2s;
-  margin-bottom: 14px;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 20px rgba(75,64,214,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
 }
-
 .dl-btn:hover {
+  background: rgba(75,64,214,0.16);
   transform: translateY(-1px);
-  box-shadow: 0 8px 28px rgba(75,64,214,0.4);
 }
-
 .dl-btn:active { transform: scale(0.97); }
-
-.dl-btn.downloading {
-  background: #3A30BC;
-  pointer-events: none;
-}
-
+.dl-btn.downloading { background: rgba(75,64,214,0.07); pointer-events: none; }
 .dl-btn.done {
-  background: #12B886;
-  pointer-events: auto;
-  box-shadow: 0 6px 24px rgba(18,184,134,0.3);
+  background: rgba(18,184,134,0.12);
+  border-color: rgba(18,184,134,0.35);
+  color: #0a7a56;
 }
 
 .progress-bar {
   position: absolute;
   left: 0; top: 0; bottom: 0;
-  background: rgba(255,255,255,0.14);
+  background: rgba(75,64,214,0.07);
   width: 0%;
   transition: width 0.4s ease;
 }
-
 .btn-inner {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   position: relative;
   z-index: 1;
 }
+.btn-icon { font-size: 18px; }
+.btn-label { font-size: 15px; font-weight: 700; }
 
-.btn-icon { font-size: 20px; }
-
-.btn-label { font-size: 16px; font-weight: 700; line-height: 1; }
-
-/* Hint */
 .hint {
-  font-size: 11px;
+  font-size: 10px;
   color: #A19EC0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
+  margin-bottom: 20px;
 }
 
-/* Nav link */
-.back {
-  position: fixed;
-  top: 16px; left: 20px;
-  text-decoration: none;
+/* DIVIDER */
+.divider {
   display: flex;
   align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.divider-line { flex: 1; height: 1px; background: #E7E5F6; }
+.divider-text {
+  font-size: 10px;
+  font-weight: 600;
+  color: #A19EC0;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.back img {
-  height: 34px;
-  width: auto;
+/* STORE BADGES */
+.store-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.store-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #111;
+  border-radius: 10px;
+  padding: 9px 14px;
+  flex: 1;
+  max-width: 155px;
+  opacity: 0.55;
+  position: relative;
+}
+
+.store-badge .soon {
+  position: absolute;
+  top: -7px; left: 50%;
+  transform: translateX(-50%);
+  background: #4B40D6;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.store-badge svg { flex-shrink: 0; }
+
+.store-badge .store-text .s1 {
+  font-size: 8px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+.store-badge .store-text .s2 {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.2px;
 }
 
 /* Spinner */
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinner {
-  width: 18px; height: 18px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: #fff;
+  width: 17px; height: 17px;
+  border: 2px solid rgba(75,64,214,0.2);
+  border-top-color: #4B40D6;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -196,23 +245,86 @@ body {
     <span class="badge">✓ Official</span>
   </div>
 
-  <div class="app-name">Veducore <span>School ERP</span></div>
+  <div class="app-name">Veducore School ERP</div>
   <p class="app-desc">Manage your school from one app.</p>
 
-  <div class="platform-tag">📱 Android · Free · v1.1.81</div>
+  <div class="platform-tag">Android · Free · v1.1.81</div>
 
   <button class="dl-btn" id="dlBtn" onclick="startDownload()">
     <div class="progress-bar" id="progressBar"></div>
     <div class="btn-inner">
       <span class="btn-icon" id="btnIcon">⬇️</span>
-      <div>
-        <div class="btn-label" id="btnLabel">Download APK</div>
-      </div>
+      <span class="btn-label" id="btnLabel">Download APK</span>
     </div>
   </button>
 
   <div class="hint">🔒 Safe &nbsp;·&nbsp; No login needed &nbsp;·&nbsp; Free</div>
 
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Coming Soon On</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="store-row">
+
+    <!-- Google Play Badge -->
+    <div class="store-badge">
+      <span class="soon">Coming Soon</span>
+      <!-- Official Google Play icon -->
+      <svg width="22" height="24" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0.432 0.21C0.162 0.495 0 0.942 0 1.527V22.473C0 23.058 0.162 23.505 0.432 23.79L0.504 23.862L11.715 12.651V12.351L0.504 1.14L0.432 0.21Z" fill="url(#g1)"/>
+        <path d="M15.429 16.371L11.715 12.651V12.351L15.432 8.634L15.522 8.685L19.944 11.19C21.21 11.907 21.21 13.095 19.944 13.815L15.522 16.317L15.429 16.371Z" fill="url(#g2)"/>
+        <path d="M15.522 16.317L11.715 12.501L0.432 23.79C0.846 24.234 1.527 24.288 2.298 23.856L15.522 16.317Z" fill="url(#g3)"/>
+        <path d="M15.522 8.685L2.298 1.146C1.527 0.714 0.846 0.771 0.432 1.212L11.715 12.501L15.522 8.685Z" fill="url(#g4)"/>
+        <defs>
+          <linearGradient id="g1" x1="10.698" y1="1.278" x2="-5.4" y2="17.376" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00A0FF"/>
+            <stop offset="0.007" stop-color="#00A1FF"/>
+            <stop offset="0.26" stop-color="#00BEFF"/>
+            <stop offset="0.512" stop-color="#00D2FF"/>
+            <stop offset="0.76" stop-color="#00DFFF"/>
+            <stop offset="1" stop-color="#00E3FF"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="21.6" y1="12.501" x2="-0.189" y2="12.501" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFE000"/>
+            <stop offset="0.409" stop-color="#FFBD00"/>
+            <stop offset="0.775" stop-color="#FFA500"/>
+            <stop offset="1" stop-color="#FF9C00"/>
+          </linearGradient>
+          <linearGradient id="g3" x1="13.248" y1="14.787" x2="-7.698" y2="35.733" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FF3A44"/>
+            <stop offset="1" stop-color="#C31162"/>
+          </linearGradient>
+          <linearGradient id="g4" x1="-2.754" y1="-7.287" x2="7.521" y2="2.988" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#32A071"/>
+            <stop offset="0.069" stop-color="#2DA771"/>
+            <stop offset="0.476" stop-color="#15CF74"/>
+            <stop offset="0.801" stop-color="#06E775"/>
+            <stop offset="1" stop-color="#00F076"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="store-text">
+        <div class="s1">Get it on</div>
+        <div class="s2">Google Play</div>
+      </div>
+    </div>
+
+    <!-- App Store Badge -->
+    <div class="store-badge">
+      <span class="soon">Coming Soon</span>
+      <!-- Official Apple icon -->
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.462 12.738c-.028-3.19 2.607-4.74 2.726-4.814-1.487-2.172-3.796-2.469-4.614-2.498-1.957-.2-3.827 1.156-4.818 1.156-.99 0-2.516-1.13-4.14-1.099-2.126.032-4.093 1.237-5.185 3.126-2.21 3.836-.566 9.511 1.584 12.618 1.054 1.519 2.306 3.228 3.95 3.166 1.593-.065 2.192-1.024 4.117-1.024 1.924 0 2.473 1.024 4.148.99 1.71-.028 2.792-1.546 3.837-3.071.212-.305 1.21-1.912 1.21-1.912s-2.787-1.077-2.815-4.638zM13.278 3.6c.875-1.062 1.464-2.527 1.303-3.996-1.26.052-2.788.84-3.69 1.9-.812.934-1.52 2.432-1.33 3.866 1.405.11 2.84-.714 3.717-1.77z"/>
+      </svg>
+      <div class="store-text">
+        <div class="s1">Download on the</div>
+        <div class="s2">App Store</div>
+      </div>
+    </div>
+
+  </div>
 </div>
 
 <script>
@@ -223,14 +335,11 @@ function startDownload() {
   const bar   = document.getElementById('progressBar');
   const icon  = document.getElementById('btnIcon');
   const label = document.getElementById('btnLabel');
-  const sub   = document.getElementById('btnSub');
 
-  // Trigger download
   const a = document.createElement('a');
   a.href = APK; a.download = 'Veducore.apk';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
 
-  // Downloading state
   btn.classList.add('downloading');
   icon.innerHTML = '<div class="spinner"></div>';
   label.textContent = 'Downloading...';
