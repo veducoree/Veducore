@@ -37,25 +37,7 @@ body {
 }
 .back img { height: 30px; width: auto; }
 
-/* ── TOP WAVE ── */
-.wave-top {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 80px;
-  z-index: 0;
-  pointer-events: none;
-}
-.wave-top svg {
-  position: absolute;
-  bottom: -1px; left: 0;
-  width: 100%; height: 100%;
-}
 
-@keyframes wf1 { 0%,100%{d:path("M0 0H1440V50C1200 90 900 100 720 70C540 40 240 20 0 60Z")} 50%{d:path("M0 0H1440V40C1100 80 800 95 600 65C380 35 180 15 0 50Z")} }
-@keyframes wf2 { 0%,100%{d:path("M0 0H1440V30C1100 80 800 90 540 60C280 30 140 10 0 40Z")} 50%{d:path("M0 0H1440V45C1200 15 880 5 640 35C400 65 200 55 0 25Z")} }
-
-.wave-top svg path:first-child { animation: wf1 7s ease-in-out infinite; }
-.wave-top svg path:last-child  { animation: wf2 9s ease-in-out infinite; animation-delay:-3s; }
 
 /* ── TESTIMONIAL STRIP (bottom) ── */
 .testimonial-strip {
@@ -281,14 +263,6 @@ body {
 <body>
 
 <a href="/" class="back"><img src="image.png" alt="Veducore"></a>
-
-<!-- TOP WAVE -->
-<div class="wave-top">
-  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 0H1440V50C1200 90 900 100 720 70C540 40 240 20 0 60Z" fill="#4B40D6" opacity="0.15"/>
-    <path d="M0 0H1440V30C1100 80 800 90 540 60C280 30 140 10 0 40Z" fill="#4B40D6" opacity="0.25"/>
-  </svg>
-</div>
 
 <!-- MAIN CONTENT -->
 <div class="wrap">
