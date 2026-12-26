@@ -3,208 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Download Veducore School ERP App</title>
+<title>Download Veducore App</title>
 <link rel="icon" type="image/jpeg" href="/logo-icon.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --brand: #4B40D6;
-  --brand-d: #3A30BC;
-  --ink: #17133F;
-  --ink2: #3B3768;
-  --mute: #66638A;
-  --faint: #A19EC0;
-  --bg: #fff;
-  --lav: #F6F5FF;
-  --lav2: #ECEAFF;
-  --line: #E7E5F6;
-  --sun: #FFB627;
-  --mint: #12B886;
-  --mint-l: #DDF7EE;
-  --coral: #FF7A59;
-  --f: 'Poppins', system-ui, sans-serif;
-}
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: var(--f);
-  background: var(--bg);
-  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  background: #F6F5FF;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── NAV ── */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-logo {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: -0.5px;
-}
-
-.nav-logo span { color: var(--brand); }
-
-.nav-cta {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--brand);
-  text-decoration: none;
-  padding: 7px 16px;
-  border: 1.5px solid var(--brand);
-  border-radius: 50px;
-  transition: 0.2s;
-}
-
-.nav-cta:hover { background: var(--brand); color: #fff; }
-
-/* ── HERO ── */
-.hero {
-  background: linear-gradient(160deg, var(--lav) 0%, #fff 60%);
-  padding: 56px 24px 48px;
+.wrap {
+  width: 100%;
+  max-width: 400px;
   text-align: center;
-  position: relative;
-  overflow: hidden;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(75,64,214,0.07) 0%, transparent 70%);
-  top: -100px; left: 50%;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.app-icon-wrap {
+/* App Icon */
+.icon-wrap {
   position: relative;
   display: inline-block;
   margin-bottom: 20px;
 }
 
 .app-icon {
-  width: 96px; height: 96px;
+  width: 88px;
+  height: 88px;
   border-radius: 22px;
   object-fit: contain;
-  box-shadow: 0 8px 32px rgba(75,64,214,0.18);
+  box-shadow: 0 8px 28px rgba(75,64,214,0.18);
 }
 
-.verified-badge {
+.badge {
   position: absolute;
-  bottom: -5px; right: -5px;
-  background: var(--mint);
+  bottom: -4px; right: -4px;
+  background: #12B886;
   color: #fff;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 3px 7px;
   border-radius: 20px;
-  border: 2px solid #fff;
-  white-space: nowrap;
+  border: 2px solid #F6F5FF;
 }
 
-.hero-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--brand);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.hero h1 {
-  font-size: clamp(26px, 6vw, 40px);
+/* Text */
+.app-name {
+  font-size: 22px;
   font-weight: 800;
-  color: var(--ink);
-  line-height: 1.2;
-  letter-spacing: -0.8px;
-  margin-bottom: 12px;
+  color: #17133F;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
 }
 
-.hero h1 em {
-  font-style: normal;
-  color: var(--brand);
+.app-name span { color: #4B40D6; }
+
+.app-desc {
+  font-size: 13px;
+  color: #66638A;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  padding: 0 8px;
 }
 
-.hero-desc {
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.stat .val {
   font-size: 15px;
-  color: var(--mute);
-  line-height: 1.65;
-  max-width: 380px;
-  margin: 0 auto 32px;
+  font-weight: 700;
+  color: #17133F;
 }
 
-/* ── DOWNLOAD BUTTON ── */
-.dl-wrap {
-  max-width: 360px;
-  margin: 0 auto;
+.stat .lbl {
+  font-size: 10px;
+  color: #A19EC0;
+  font-weight: 500;
+  margin-top: 1px;
 }
 
+/* Download Button */
 .dl-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   width: 100%;
-  background: var(--brand);
+  background: #4B40D6;
   color: #fff;
   border: none;
   border-radius: 16px;
-  padding: 18px 24px;
-  font-family: var(--f);
+  padding: 17px 24px;
+  font-family: 'Poppins', sans-serif;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(75,64,214,0.35);
-  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(75,64,214,0.32);
+  transition: transform 0.15s, box-shadow 0.2s;
+  margin-bottom: 14px;
 }
 
 .dl-btn:hover {
-  background: var(--brand-d);
-  box-shadow: 0 6px 28px rgba(75,64,214,0.45);
   transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(75,64,214,0.4);
 }
 
 .dl-btn:active { transform: scale(0.97); }
 
 .dl-btn.downloading {
-  background: var(--brand-d);
+  background: #3A30BC;
   pointer-events: none;
-  box-shadow: none;
 }
 
 .dl-btn.done {
-  background: var(--mint);
+  background: #12B886;
   pointer-events: auto;
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(18,184,134,0.35);
+  box-shadow: 0 6px 24px rgba(18,184,134,0.3);
 }
 
-.dl-btn.done:hover { background: #0da874; }
-
-.btn-progress-bar {
+.progress-bar {
   position: absolute;
   left: 0; top: 0; bottom: 0;
-  background: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.14);
   width: 0%;
   transition: width 0.4s ease;
 }
@@ -217,542 +153,140 @@ nav {
   z-index: 1;
 }
 
-.btn-icon { font-size: 22px; flex-shrink: 0; }
+.btn-icon { font-size: 20px; }
 
-.btn-texts { text-align: left; }
-.btn-texts .main { font-size: 15px; font-weight: 700; line-height: 1.3; }
-.btn-texts .sub  { font-size: 11px; font-weight: 500; opacity: 0.78; line-height: 1.3; margin-top: 1px; }
+.btn-label { font-size: 15px; font-weight: 700; line-height: 1.2; text-align: left; }
+.btn-sub   { font-size: 11px; font-weight: 500; opacity: 0.75; line-height: 1.2; text-align: left; margin-top: 1px; }
 
-.dl-meta {
+/* Hint */
+.hint {
+  font-size: 11px;
+  color: #A19EC0;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--faint);
 }
 
-.dl-meta span { display: flex; align-items: center; gap: 3px; }
-.dl-meta .dot { color: var(--line); }
-
-/* ── STATS ── */
-.stats-row {
-  display: flex;
-  justify-content: center;
-  gap: 0;
-  max-width: 480px;
-  margin: 48px auto 0;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 2px 12px rgba(75,64,214,0.07);
-}
-
-.stat-item {
-  flex: 1;
-  padding: 16px 8px;
-  text-align: center;
-  border-right: 1px solid var(--line);
-}
-
-.stat-item:last-child { border-right: none; }
-
-.stat-num {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.3px;
-}
-
-.stat-num .star { color: var(--sun); }
-
-.stat-label {
-  font-size: 11px;
-  color: var(--faint);
-  margin-top: 2px;
-  font-weight: 500;
-}
-
-/* ── SECTION WRAPPER ── */
-.section {
-  padding: 56px 24px;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.section-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--brand);
-  margin-bottom: 8px;
-}
-
-.section-title {
-  font-size: clamp(22px, 5vw, 30px);
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.5px;
-  line-height: 1.25;
-  margin-bottom: 10px;
-}
-
-.section-desc {
-  font-size: 15px;
-  color: var(--mute);
-  line-height: 1.65;
-  margin-bottom: 32px;
-}
-
-/* ── FEATURES GRID ── */
-.features-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-@media (max-width: 400px) {
-  .features-grid { grid-template-columns: 1fr; }
-}
-
-.feat-card {
-  background: var(--lav);
-  border-radius: 16px;
-  padding: 18px 16px;
-  transition: transform 0.2s, box-shadow 0.2s;
-  cursor: default;
-}
-
-.feat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(75,64,214,0.1);
-}
-
-.feat-card .icon {
-  font-size: 26px;
-  margin-bottom: 10px;
-  display: block;
-}
-
-.feat-card .title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
-  margin-bottom: 4px;
-}
-
-.feat-card .desc {
-  font-size: 12px;
-  color: var(--mute);
-  line-height: 1.5;
-}
-
-/* ── HOW TO INSTALL ── */
-.install-section {
-  background: var(--lav);
-  padding: 56px 24px;
-}
-
-.install-inner {
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: 32px;
-  position: relative;
-}
-
-.steps::before {
-  content: '';
-  position: absolute;
-  left: 19px;
-  top: 24px;
-  bottom: 24px;
-  width: 2px;
-  background: var(--lav2);
-}
-
-.step {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 14px 0;
-  position: relative;
-  z-index: 1;
-}
-
-.step-num {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 2px 10px rgba(75,64,214,0.3);
-}
-
-.step-body .step-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
-  margin-bottom: 3px;
-  margin-top: 9px;
-}
-
-.step-body .step-desc {
-  font-size: 13px;
-  color: var(--mute);
-  line-height: 1.5;
-}
-
-/* ── TRUST STRIP ── */
-.trust-strip {
-  background: var(--ink);
-  padding: 40px 24px;
-  text-align: center;
-}
-
-.trust-strip h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: #fff;
-  margin-bottom: 8px;
-  letter-spacing: -0.3px;
-}
-
-.trust-strip p {
-  font-size: 14px;
-  color: rgba(255,255,255,0.5);
-  margin-bottom: 24px;
-}
-
-.trust-badges {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.trust-badge {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 50px;
-  padding: 8px 16px;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.8);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* ── STICKY BOTTOM CTA (mobile) ── */
-.sticky-cta {
-  display: none;
+/* Nav link */
+.back {
   position: fixed;
-  bottom: 0; left: 0; right: 0;
-  padding: 12px 20px 20px;
-  background: rgba(255,255,255,0.97);
-  border-top: 1px solid var(--line);
-  backdrop-filter: blur(10px);
-  z-index: 200;
+  top: 20px; left: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4B40D6;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
 }
 
-@media (max-width: 600px) {
-  .sticky-cta { display: block; }
-  body { padding-bottom: 90px; }
-}
+.back:hover { opacity: 1; }
 
-.sticky-cta .dl-btn {
-  border-radius: 14px;
-  padding: 15px 20px;
-}
-
-/* ── FOOTER ── */
-footer {
-  background: var(--lav);
-  text-align: center;
-  padding: 32px 24px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--faint);
-}
-
-footer a { color: var(--brand); text-decoration: none; }
-footer p + p { margin-top: 6px; }
-
-/* ── SPINNER ── */
+/* Spinner */
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinner {
-  width: 20px; height: 20px;
-  border: 2.5px solid rgba(255,255,255,0.3);
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
   border-top-color: #fff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
-  flex-shrink: 0;
-}
-
-/* ── SCROLL ANIMATIONS ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="/" class="nav-logo">Vedu<span>core</span></a>
-  <a href="/#contact" class="nav-cta">Talk to Sales</a>
-</nav>
+<a href="/" class="back">← Veducore</a>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="app-icon-wrap">
-    <img src="app.png" class="app-icon" alt="Veducore App">
-    <span class="verified-badge">✓ Official</span>
+<div class="wrap">
+
+  <div class="icon-wrap">
+    <img src="app.png" class="app-icon" alt="Veducore">
+    <span class="badge">✓ Official</span>
   </div>
 
-  <p class="hero-eyebrow">Android App · Free Download</p>
-  <h1>Manage Your School<br>from <em>One App</em></h1>
-  <p class="hero-desc">Attendance, fees, results, notices & parent communication — all in one place. Built for Indian schools.</p>
+  <div class="app-name">Veducore <span>School ERP</span></div>
+  <p class="app-desc">Attendance, fees, results & parent updates — manage your school from one app.</p>
 
-  <div class="dl-wrap">
-    <button class="dl-btn" id="dlBtnHero" onclick="startDownload('hero')">
-      <div class="btn-progress-bar" id="progressHero"></div>
-      <div class="btn-inner">
-        <span class="btn-icon" id="iconHero">⬇️</span>
-        <span class="btn-texts">
-          <span class="main" id="mainHero">Download Free</span>
-          <span class="sub"  id="subHero">APK · Android · 120 MB</span>
-        </span>
-      </div>
-    </button>
-
-    <div class="dl-meta">
-      <span>🔒 Safe</span>
-      <span class="dot">•</span>
-      <span>📱 Android 6.0+</span>
-      <span class="dot">•</span>
-      <span>v1.55</span>
+  <div class="stats">
+    <div class="stat">
+      <div class="val">⭐ 4.8</div>
+      <div class="lbl">Rating</div>
+    </div>
+    <div class="stat">
+      <div class="val">120 MB</div>
+      <div class="lbl">Size</div>
+    </div>
+    <div class="stat">
+      <div class="val">v1.55</div>
+      <div class="lbl">Version</div>
+    </div>
+    <div class="stat">
+      <div class="val">Android</div>
+      <div class="lbl">Platform</div>
     </div>
   </div>
 
-  <div class="stats-row reveal">
-    <div class="stat-item">
-      <div class="stat-num"><span class="star">★</span> 4.8</div>
-      <div class="stat-label">Rating</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">120 MB</div>
-      <div class="stat-label">Size</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">v1.55</div>
-      <div class="stat-label">Version</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">500+</div>
-      <div class="stat-label">Schools</div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="section reveal">
-  <p class="section-label">What's Inside</p>
-  <h2 class="section-title">Everything your school needs</h2>
-  <p class="section-desc">One app for teachers, admins and parents — no switching between tools.</p>
-
-  <div class="features-grid">
-    <div class="feat-card">
-      <span class="icon">🏫</span>
-      <div class="title">Attendance</div>
-      <div class="desc">Mark & track student and staff attendance daily</div>
-    </div>
-    <div class="feat-card">
-      <span class="icon">💳</span>
-      <div class="title">Fee Collection</div>
-      <div class="desc">Collect fees, send reminders & track dues</div>
-    </div>
-    <div class="feat-card">
-      <span class="icon">📊</span>
-      <div class="title">Results & Report Cards</div>
-      <div class="desc">Auto-generate and share with parents</div>
-    </div>
-    <div class="feat-card">
-      <span class="icon">📢</span>
-      <div class="title">Parent Updates</div>
-      <div class="desc">Notices, circulars & alerts in one tap</div>
-    </div>
-    <div class="feat-card">
-      <span class="icon">📅</span>
-      <div class="title">Timetable</div>
-      <div class="desc">Manage class schedules with ease</div>
-    </div>
-    <div class="feat-card">
-      <span class="icon">🚌</span>
-      <div class="title">Transport Tracking</div>
-      <div class="desc">Live GPS bus tracking for parents</div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW TO INSTALL -->
-<div class="install-section">
-  <div class="install-inner reveal">
-    <p class="section-label">Setup Guide</p>
-    <h2 class="section-title">Install in 3 easy steps</h2>
-    <p class="section-desc">Android apps outside Play Store need one quick setting change.</p>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <div class="step-title">Download the APK</div>
-          <div class="step-desc">Tap the download button above. The file saves to your Downloads folder.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <div class="step-title">Allow Unknown Sources</div>
-          <div class="step-desc">When prompted, tap "Allow from this source" — this is a one-time setting.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <div class="step-title">Tap Install & Open</div>
-          <div class="step-desc">Open the APK file, tap Install, and you're ready to go!</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- TRUST -->
-<div class="trust-strip reveal">
-  <h2>Trusted by schools across India</h2>
-  <p>Built with security and privacy at the core</p>
-  <div class="trust-badges">
-    <span class="trust-badge">🔒 Secure Data</span>
-    <span class="trust-badge">🇮🇳 Made in India</span>
-    <span class="trust-badge">⚡ Lightweight</span>
-    <span class="trust-badge">🆓 Free to Download</span>
-    <span class="trust-badge">📞 24/7 Support</span>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Veducore · All Rights Reserved</p>
-  <p><a href="/">veducore.com</a> · <a href="mailto:support@veducore.com">support@veducore.com</a></p>
-</footer>
-
-<!-- STICKY BOTTOM CTA (mobile only) -->
-<div class="sticky-cta">
-  <button class="dl-btn" id="dlBtnSticky" onclick="startDownload('sticky')">
-    <div class="btn-progress-bar" id="progressSticky"></div>
+  <button class="dl-btn" id="dlBtn" onclick="startDownload()">
+    <div class="progress-bar" id="progressBar"></div>
     <div class="btn-inner">
-      <span class="btn-icon" id="iconSticky">⬇️</span>
-      <span class="btn-texts">
-        <span class="main" id="mainSticky">Download Free · APK</span>
-        <span class="sub"  id="subSticky">Android · 120 MB</span>
-      </span>
+      <span class="btn-icon" id="btnIcon">⬇️</span>
+      <div>
+        <div class="btn-label" id="btnLabel">Download Free</div>
+        <div class="btn-sub"   id="btnSub">APK · Android · 120 MB</div>
+      </div>
     </div>
   </button>
+
+  <div class="hint">🔒 Safe &nbsp;·&nbsp; No login needed &nbsp;·&nbsp; Free</div>
+
 </div>
 
 <script>
-const APK_URL = 'https://expo.dev/artifacts/eas/C6gcQoqmDQVh8z-dRrzqLUh6OoMFi5yKBxMhVFv4zsg.apk';
-let downloading = false;
+const APK = 'https://expo.dev/artifacts/eas/C6gcQoqmDQVh8z-dRrzqLUh6OoMFi5yKBxMhVFv4zsg.apk';
 
-function startDownload(id) {
-  if (downloading) return;
-  downloading = true;
+function startDownload() {
+  const btn   = document.getElementById('dlBtn');
+  const bar   = document.getElementById('progressBar');
+  const icon  = document.getElementById('btnIcon');
+  const label = document.getElementById('btnLabel');
+  const sub   = document.getElementById('btnSub');
 
-  // Trigger real download
+  // Trigger download
   const a = document.createElement('a');
-  a.href = APK_URL;
-  a.download = 'Veducore.apk';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.href = APK; a.download = 'Veducore.apk';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
 
-  // Update both buttons
-  ['hero', 'sticky'].forEach(bid => {
-    const btn = document.getElementById('dlBtn' + (bid === 'hero' ? 'Hero' : 'Sticky'));
-    if (!btn) return;
-    btn.classList.add('downloading');
-    document.getElementById('icon' + capitalize(bid)).innerHTML = '<div class="spinner"></div>';
-    document.getElementById('main' + capitalize(bid)).textContent = 'Downloading...';
-    document.getElementById('sub'  + capitalize(bid)).textContent = 'Starting...';
-  });
+  // Downloading state
+  btn.classList.add('downloading');
+  icon.innerHTML = '<div class="spinner"></div>';
+  label.textContent = 'Downloading...';
+  sub.textContent = 'Please wait';
 
   let pct = 0;
   const iv = setInterval(() => {
     pct += Math.random() * 7 + 2;
     if (pct >= 95) { pct = 95; clearInterval(iv); }
-    ['hero', 'sticky'].forEach(bid => {
-      const bar = document.getElementById('progress' + capitalize(bid));
-      const sub = document.getElementById('sub' + capitalize(bid));
-      if (bar) bar.style.width = pct + '%';
-      if (sub) sub.textContent = Math.round(pct) + '% downloaded';
-    });
+    bar.style.width = pct + '%';
+    sub.textContent = Math.round(pct) + '% downloaded';
   }, 500);
 
   setTimeout(() => {
     clearInterval(iv);
-    ['hero', 'sticky'].forEach(bid => {
-      const bar = document.getElementById('progress' + capitalize(bid));
-      if (bar) bar.style.width = '100%';
-    });
+    bar.style.width = '100%';
     setTimeout(() => {
-      ['hero', 'sticky'].forEach(bid => {
-        const btn = document.getElementById('dlBtn' + (bid === 'hero' ? 'Hero' : 'Sticky'));
-        if (!btn) return;
-        btn.classList.remove('downloading');
-        btn.classList.add('done');
-        btn.onclick = showInstallTip;
-        document.getElementById('icon' + capitalize(bid)).textContent = '✅';
-        document.getElementById('main' + capitalize(bid)).textContent = 'Install Now';
-        document.getElementById('sub'  + capitalize(bid)).textContent = 'Tap to see install steps';
-        document.getElementById('progress' + capitalize(bid)).style.width = '0';
-      });
+      btn.classList.remove('downloading');
+      btn.classList.add('done');
+      btn.onclick = () => alert('Open your Downloads folder and tap Veducore.apk to install.\n\nIf asked, allow "Install from unknown sources" — it\'s safe!');
+      icon.textContent = '✅';
+      label.textContent = 'Install Now';
+      sub.textContent = 'Open Downloads → tap Veducore.apk';
+      bar.style.width = '0';
     }, 300);
   }, 13000);
 }
-
-function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-function showInstallTip() {
-  document.querySelector('.install-section').scrollIntoView({ behavior: 'smooth' });
-}
-
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
 </body>
