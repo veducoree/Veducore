@@ -346,14 +346,18 @@ function startDownload() {
 
   let pct = 0;
   const iv = setInterval(() => {
-    pct += Math.random() * 7 + 2;
+    // 120MB at ~1.5MB/s = ~80 seconds total
+    pct += Math.random() * 1.8 + 0.8;
     if (pct >= 95) { pct = 95; clearInterval(iv); }
     bar.style.width = pct + '%';
-  }, 500);
+    const downloaded = ((pct / 100) * 120).toFixed(1);
+    label.textContent = `${downloaded} MB / 120 MB`;
+  }, 800);
 
   setTimeout(() => {
     clearInterval(iv);
     bar.style.width = '100%';
+    label.textContent = '120 MB / 120 MB';
     setTimeout(() => {
       btn.classList.remove('downloading');
       btn.classList.add('done');
@@ -361,8 +365,8 @@ function startDownload() {
       icon.textContent = '✅';
       label.textContent = 'Install Now';
       bar.style.width = '0';
-    }, 300);
-  }, 13000);
+    }, 500);
+  }, 85000);
 }
 </script>
 
